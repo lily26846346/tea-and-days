@@ -9,6 +9,41 @@
 <meta name="apple-mobile-web-app-title" content="那日飲茶">
 <style>
 :root{--paper:#f5f2e9;--card:#fffcf5;--ink:#383f35;--muted:#77796c;--green:#65765c;--line:#dedbd0;--soft:#e8e9df;--gold:#b19760;--red:#a85e50}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:14px;line-height:1.6}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 13px}button:hover{border-color:var(--green)}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}button.primary{background:var(--green);border-color:var(--green);color:white}button.ghost{background:transparent;border:0}button.danger{color:var(--red)}button:disabled{opacity:.45;cursor:default}input,select,textarea{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:8px;padding:10px 11px;min-width:0}textarea{resize:vertical;min-height:100px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500}h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.09em}h1{font-size:30px}h2{font-size:23px}h3{font-size:16px}.small{font-size:12px;color:var(--muted)}.eyebrow{font:11px Georgia,serif;letter-spacing:.19em;color:var(--muted);text-transform:uppercase}.shell{max-width:960px;margin:auto;padding:0 24px 110px}.header{padding:34px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center}.brand svg{width:47px;height:52px;flex:none}.brand .en{font:15px Georgia,serif;letter-spacing:.14em;color:var(--green)}.actions,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 15px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:14px}.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#f9f6eeed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}.nav button{border:0;background:none;min-width:65px;width:120px;color:var(--muted);padding:5px 8px;display:grid;justify-items:center;gap:1px;font-size:11px}.nav button.on{color:var(--green);background:var(--soft)}.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;font-size:12px;color:var(--muted);padding:8px 0}.day{position:relative;min-width:0;aspect-ratio:1/1.07;overflow:hidden;border:1px solid #e6e2d8;border-radius:8px;background:#f3f0e7;padding:0;display:flex;flex-direction:column;text-align:left}.day.blank{border:0;background:transparent;pointer-events:none}.day.chosen{outline:2px solid var(--green);outline-offset:-2px}.day.today .num{background:var(--green);color:white}.num{position:absolute;z-index:2;top:3px;left:4px;border-radius:50%;min-width:21px;height:21px;display:grid;place-items:center;background:#fffcf5e8;font-size:11px}.mosaic{display:grid;width:100%;height:100%;gap:1px;grid-template-columns:1fr;overflow:hidden}.mosaic.multi{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}.mosaic img{width:100%;height:100%;min-height:0;object-fit:cover}.celltea{display:grid;align-content:center;justify-items:center;padding:22px 3px 5px;font-size:11px;line-height:1.25;text-align:center;overflow:hidden}.count{position:absolute;right:4px;bottom:4px;background:#383f35c9;color:#fff;border-radius:10px;padding:1px 5px;font-size:10px}.entry{display:flex;gap:13px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0;padding-bottom:0}.entry img,.thumb{width:83px;height:83px;border-radius:8px;object-fit:cover;flex:none}.placeholder{background:var(--soft);display:grid;place-items:center;color:var(--green);font-size:24px}.entrymain{flex:1;min-width:0}.entrymain p{overflow-wrap:anywhere}.tags{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}.tag{border-radius:30px;background:#eeeee4;border:1px solid transparent;padding:4px 10px;font-size:12px;white-space:normal}.tag.selected{background:var(--green);color:#fff}.tag.tiny{font-size:11px;padding:2px 8px}.stars{color:var(--gold);letter-spacing:2px;white-space:nowrap}.starbtn{border:0;background:none;padding:2px 4px;font-size:29px;color:#c9c5b7}.starbtn.on{color:var(--gold)}.empty{padding:30px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;min-width:0}.tile .cover{height:155px;width:100%;object-fit:cover;display:block}.tile .inside{padding:13px}.tile h3{overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:var(--soft);padding:13px;border-radius:9px;min-width:0}.stat strong{display:block;font:26px Georgia,serif;color:var(--green);overflow-wrap:anywhere}.barrow{display:grid;grid-template-columns:64px 1fr 38px;align-items:center;gap:10px;margin:10px 0}.bar{height:9px;border-radius:8px;background:var(--soft);overflow:hidden}.bar span{display:block;height:100%;border-radius:8px}.field{margin-bottom:14px;min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.full{grid-column:1/-1}.taggroup{margin:0 0 17px}.tagadd{display:flex;gap:6px;margin-top:7px}.tagadd input{padding:6px 9px}.tagadd button{white-space:nowrap;padding:5px 9px}.photos{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.photoitem{position:relative;width:85px;height:85px}.photoitem img{width:100%;height:100%;object-fit:cover;border-radius:7px}.photoitem button{position:absolute;right:2px;top:2px;border:0;background:#fffcf5e8;padding:0 6px}.photoitem .coverbtn{top:auto;bottom:2px;left:2px;right:auto;font-size:10px}.modalback{position:fixed;inset:0;background:#32382e75;z-index:30;display:flex;align-items:center;justify-content:center;padding:15px}.modal{background:var(--paper);width:min(680px,100%);max-height:94dvh;overflow:auto;border-radius:17px;box-shadow:0 20px 80px #0002}.modalhead{position:sticky;top:0;background:var(--paper);z-index:2;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.modalbody{padding:20px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;padding-top:10px}.toast{position:fixed;z-index:60;bottom:88px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 18px;border-radius:10px;max-width:90%;box-shadow:0 4px 20px #0002}.detailpics{display:flex;gap:8px;overflow:auto;margin:12px 0}.detailpics img{width:170px;height:150px;object-fit:cover;border-radius:8px;cursor:zoom-in}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare>div{min-width:0;overflow-wrap:anywhere}.compare img{width:100%;height:140px;object-fit:cover;border-radius:8px}.sectionline{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.notice{background:#e9eadf;border-radius:9px;padding:11px 13px;color:#626d57;font-size:12px;margin:12px 0}.filters{margin:12px 0}.nowrap{white-space:nowrap}.linklike{color:var(--green);text-decoration:underline;cursor:pointer}.hidden{display:none!important}@media(max-width:540px){.shell{padding:0 12px 100px}.header{padding:23px 2px 16px}.brand{gap:8px}.brand svg{width:35px}h1{font-size:24px}.header .actions{gap:4px}.header .actions button{padding:7px 9px;font-size:12px}.card{padding:12px}.cal{gap:3px}.day{aspect-ratio:1/1.23;border-radius:5px}.num{left:2px;top:2px;min-width:17px;height:17px;font-size:10px}.celltea{font-size:9px;padding-top:18px}.tile .cover{height:120px}.pagehead{margin-top:19px}.stat{padding:9px}.stat strong{font-size:22px}.modalback{padding:0;align-items:flex-end}.modal{border-radius:18px 18px 0 0;max-height:95dvh}.modalbody{padding:15px}.nav{gap:2px}.nav button{min-width:0;width:20%;padding:4px 2px}.entry img,.thumb{width:64px;height:64px}.fields{gap:0 8px}.compare{gap:8px}.compare img{height:105px}}
+
+.journal-entry{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;margin:1px 0 8px;font-size:15px}
+.journal-entry svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+.journalback{position:fixed;inset:0;background:#32382e88;z-index:40;display:grid;place-items:center;padding:12px;overflow:hidden}
+.journalpanel{position:relative;display:flex;flex-direction:column;width:min(820px,100%);height:min(96dvh,1000px);max-height:100%;background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 12px 44px #0002}
+.journalheader{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:12px 15px;border-bottom:1px solid var(--line);flex:none}
+.journalheader .journal-period{text-align:center;min-width:0;font-size:14px;font-weight:500}
+.journalheader button{padding:8px 10px;white-space:nowrap}
+.journalreader{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 14px 12px;overflow:auto}
+.journalstage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.journalstage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:4/5;object-fit:contain;background:#fffdf8;box-shadow:0 3px 17px #333b2a16;touch-action:pan-y}
+.journalturn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:min(520px,100%);flex:none}
+.journalturn button:first-child{justify-self:start}.journalturn button:last-child{justify-self:end}
+.journalturn #journal-page{text-align:center;font-size:12px;white-space:nowrap}
+.journalpages{display:flex;gap:5px;overflow-x:auto;max-width:100%;padding:4px 0;flex:none}
+.journalpages button{font-size:11px;padding:5px 9px;white-space:nowrap}
+.journalpages button.active{background:var(--soft);border-color:var(--green);color:var(--green)}
+.journalshade{position:absolute;inset:0;background:#32382e55;z-index:2;display:flex;align-items:flex-end;justify-content:center}
+.journaledit{width:min(670px,100%);max-height:90%;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:16px 16px 0 0;box-shadow:0 -8px 35px #0002}
+.journaledithead{position:sticky;top:0;z-index:1;background:var(--paper);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 16px}
+.journaleditbody{padding:16px}
+.journaleditbody h3{margin-bottom:9px}
+.journaleditbody .card{padding:14px}
+.journalcheck{display:flex;align-items:center;gap:9px;margin:9px 0;color:var(--ink);font-size:14px}
+.journalcheck input{width:18px;height:18px;flex:none;accent-color:var(--green);margin:0}
+.journaleditbody textarea{min-height:75px}
+.journal-photo-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.journal-photo-row img{width:48px;height:48px;object-fit:cover;border-radius:5px;border:1px solid var(--line)}
+.journal-photo-row select{flex:1;min-width:0}
+.journaleditbody .journal-downloads{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.journaleditbody .journal-downloads button{padding:12px 6px}
+.journaleditbody summary{cursor:pointer;color:var(--green);margin:8px 0}
+.journalstatus{min-height:20px}
+@media(max-width:540px){.journalback{padding:0;align-items:end}.journalpanel{height:96dvh;width:100%;max-height:100%;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}.journalheader{padding:10px 9px}.journalheader .journal-period{font-size:12px}.journalheader button{font-size:12px;padding:8px 7px}.journalreader{padding:8px 9px 10px}.journaleditbody{padding:12px}.journaledit{max-height:94%}}
+
 </style></head><body><div class="shell"><header class="header"><div class="brand"><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="54" cy="17" r="10" fill="#e1d4b4"/><path d="M9 34Q11 59 35 59Q59 59 61 34" fill="#dce1d1" stroke="#65765c" stroke-width="1.4"/><ellipse cx="35" cy="34" rx="26" ry="6" fill="#c9af7b" stroke="#65765c" stroke-width="1.4"/><path d="M28 24C17 15 36 12 26 3M40 24C30 15 47 12 39 4M20 64H50" fill="none" stroke="#849278" stroke-linecap="round" stroke-width="1.5"/></svg><div><h1>那日飲茶</h1><div class="en">Tea &amp; Days</div></div></div><div class="actions"><button onclick="settings()" aria-label="設定與備份">設定</button><button class="primary" onclick="editEntry(null,today())">＋ 記茶</button></div></header><main id="main" aria-live="polite"><div style="padding:28px 0"><h2>飲茶日曆</h2><p style="margin-top:12px">正在開啟那日飲茶……</p><p class="small" style="margin-top:12px">如果畫面停在這裡，可能是目前的檔案預覽器不執行 JavaScript。請使用支援 JavaScript 的 HTML 預覽工具或瀏覽器開啟。</p></div></main></div><nav class="nav" id="nav"></nav><div id="overlay"></div><div id="toast" class="toast hidden" role="status"></div>
 <script>
 'use strict';
@@ -24,7 +59,7 @@ function render(){let tabs=[['calendar','日曆'],['search','尋茶'],['tea','�
 function shiftMonth(delta){let [y,m]=month.split('-').map(Number),d=new Date(y,m-1+delta,1);month=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');selected=month+'-01';render()}
 function calendar(){let [y,m]=month.split('-').map(Number),offset=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate(),cells=Array(offset).fill('<div class="day blank"></div>');for(let i=1;i<=n;i++){let d=month+'-'+String(i).padStart(2,'0'),es=records().filter(e=>e.date===d),photos=es.map(e=>e.photos?.[0]).filter(Boolean);let content=photos.length?`<div class="mosaic ${photos.length>1?'multi':''}">${photos.slice(0,4).map(p=>`<img src="${esc(p)}" alt="">`).join('')}</div>`:es.length?`<div class="celltea" style="background:${typeColor(type(es[0]))};height:100%">${esc(name(es[0]))}</div>`:'';cells.push(`<button class="day ${d===selected?'chosen':''} ${d===today()?'today':''}" onclick="pickDay('${d}')" aria-label="${d} ${es.length} 筆"><span class="num">${i}</span>${content}${es.length>1?`<span class="count">${es.length} 茶</span>`:''}</button>`)}let es=records().filter(e=>e.date===selected);return `<div class="pagehead"><div><div class="eyebrow">A calendar of tea</div><h2>飲茶日曆</h2></div><button onclick="pickDay(today())">今天</button></div><section class="card"><div class="row between" style="margin-bottom:8px"><button class="ghost" onclick="shiftMonth(-1)">‹</button><h3>${y} 年 ${m} 月</h3><button class="ghost" onclick="shiftMonth(1)">›</button></div><div class="cal">${['一','二','三','四','五','六','日'].map(x=>`<div class="weekday">${x}</div>`).join('')}${cells.join('')}</div><div class="row between small" style="margin-top:12px"><span>一杯茶，一段日常。</span><span>本月 ${db.entries.filter(e=>e.date.startsWith(month)).length} 筆</span></div></section><section class="card"><div class="row between"><div><div class="eyebrow">Tea of the day</div><h3>${dateLabel(selected)}</h3></div><button onclick="editEntry(null,'${selected}')">＋ 新增</button></div>${es.length?es.map(rowEntry).join(''):'<div class="empty" style="margin-top:12px">這天還沒有飲茶紀錄。<br>給今日的茶留下一點記憶。</div>'}</section>`}
 function pickDay(d){selected=d;month=d.slice(0,7);render()}
-function field(label,html,full=false){return `<div class="field ${full?'full':''}"><label>${label}</label>${html}</div>`}function inp(k,v='',placeholder='',type='text',extra=''){return `<input name="${k}" type="${type}" value="${esc(v)}" placeholder="${esc(placeholder)}" ${extra}>`}function sel(k,v,opts,empty='未選擇'){return `<select name="${k}">${empty!==null?`<option value="">${esc(empty)}</option>`:''}${opts.map(o=>{let [a,b]=Array.isArray(o)?o:[o,o];return `<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`}).join('')}</select>`}function texta(k,v='',p=''){return `<textarea name="${k}" placeholder="${esc(p)}">${esc(v)}</textarea>`}function openModal(title,content){$('#overlay').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><section class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modalhead"><h2>${esc(title)}</h2><button class="ghost" onclick="closeModal()" aria-label="關閉">✕</button></div><div class="modalbody">${content}</div></section></div>`;document.body.style.overflow='hidden'}function closeModal(){if(draft?.busy){notice('照片處理中');return}$('#overlay').innerHTML='';document.body.style.overflow='';draft=null}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function field(label,html,full=false){return `<div class="field ${full?'full':''}"><label>${label}</label>${html}</div>`}function inp(k,v='',placeholder='',type='text',extra=''){return `<input name="${k}" type="${type}" value="${esc(v)}" placeholder="${esc(placeholder)}" ${extra}>`}function sel(k,v,opts,empty='未選擇'){return `<select name="${k}">${empty!==null?`<option value="">${esc(empty)}</option>`:''}${opts.map(o=>{let [a,b]=Array.isArray(o)?o:[o,o];return `<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`}).join('')}</select>`}function texta(k,v='',p=''){return `<textarea name="${k}" placeholder="${esc(p)}">${esc(v)}</textarea>`}function openModal(title,content){$('#overlay').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><section class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modalhead"><h2>${esc(title)}</h2><button class="ghost" onclick="closeModal()" aria-label="關閉">✕</button></div><div class="modalbody">${content}</div></section></div>`;document.body.style.overflow='hidden'}function closeModal(){if(journalState){if(!$('#journal-shade').classList.contains('hidden'))journalEdit(false);else journalClose();return}if(draft?.busy){notice('照片處理中');return}$('#overlay').innerHTML='';document.body.style.overflow='';draft=null}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function photoField(){return `<div class="field full"><label>照片 · 可選多張，第一張為封面</label><input type="file" accept="image/*" multiple onchange="addPhotos(this)"><div class="photos" id="draftphotos"></div><div class="small" id="photostatus">自動縮圖壓縮，原圖不會被修改。</div></div>`}function showPhotos(){let el=$('#draftphotos');if(el&&draft)el.innerHTML=draft.photos.map((p,i)=>`<div class="photoitem"><img src="${esc(p)}" alt="照片 ${i+1}"><button type="button" onclick="removePhoto(${i})">×</button><button class="coverbtn" type="button" onclick="coverPhoto(${i})">${i===0?'封面':'設封面'}</button></div>`).join('')}function removePhoto(i){draft.photos.splice(i,1);showPhotos()}function coverPhoto(i){draft.photos.unshift(draft.photos.splice(i,1)[0]);showPhotos()}
 async function compress(f){let url=URL.createObjectURL(f);try{let img=await new Promise((res,rej)=>{let i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});let scale=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);let quality=.82,out=c.toDataURL('image/jpeg',quality);while(out.length>270000&&quality>.4){quality-=.1;out=c.toDataURL('image/jpeg',quality)}return out}finally{URL.revokeObjectURL(url)}}
 async function addPhotos(el){let d=draft;if(!d||d.busy)return;d.busy=true;$('#photostatus').textContent='正在壓縮照片…';let failed=0;for(let f of Array.from(el.files)){if(d.photos.length>=12){notice('每筆最多 12 張照片');break}try{d.photos.push(await compress(f))}catch(e){failed++}}d.busy=false;el.value='';showPhotos();$('#photostatus').textContent=failed?`${failed} 張無法讀取，請改用 JPG 或 PNG。`:'照片已壓縮，第一張為封面。'}
@@ -44,7 +79,7 @@ function warePage(){let ws=db.wares.filter(w=>!wareFilter||w.type===wareFilter);
 function editWare(k=null){let w=db.wares.find(x=>x.id===k)||{id:id(),name:'',type:'',maker:'',shop:'',purchase:'',price:'',capacity:'',note:'',photos:[]};draft=structuredClone(w);draft.kind='ware';openModal(k?'編輯茶器':'新增茶器',`<form onsubmit="submitItem(event,'ware')"><div class="fields">${field('茶器名稱 *',inp('name',w.name,'給它取個名字','text','required'),true)}${field('材質／類型',`<input name="type" list="waretypes" value="${esc(w.type)}" placeholder="可自行輸入"><datalist id="waretypes">${db.tags.ware.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`)}${field('容量（ml）',inp('capacity',w.capacity,'選填','number','min="0" step="any"'))}${field('作者／品牌',inp('maker',w.maker))}${field('購入來源',inp('shop',w.shop))}${field('購入日期',inp('purchase',w.purchase,'','date'))}${field('價格（NT$）',inp('price',w.price,'','number','min="0" step="any"'))}${photoField()}${field('器物筆記',texta('note',w.note,'它的來歷、喜歡它的原因…'),true)}</div><div class="modalfoot"><button type="button" onclick="closeModal()">取消</button><button class="primary">儲存茶器</button></div></form>`);showPhotos()}
 function tally(arr){let m=new Map;for(let v of arr)if(v)m.set(v,(m.get(v)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}function bars(items,c='#879879'){let max=Math.max(1,...items.map(x=>x[1]));return items.map(([n,v])=>`<div class="barrow"><span class="small" style="overflow-wrap:anywhere">${esc(n)}</span><div class="bar"><span style="width:${v/max*100}%;background:${types.includes(n)?typeColor(n):c}"></span></div><span class="small" style="text-align:right">${v}</span></div>`).join('')||'<p class="small">尚無資料</p>'}function wareDetail(k){let w=db.wares.find(x=>x.id===k);if(!w)return;let es=byWare(k),count=tally(es.map(name));openModal(w.name,`<div class="small">${esc(w.type||'茶器')}</div>${pics(w.photos)}${info('作者／品牌',w.maker)}${info('容量',w.capacity?w.capacity+' ml':'')}${info('購入來源',w.shop)}${info('購入日期',w.purchase)}${info('價格',w.price!==''?'NT$ '+w.price:'')}${w.note?`<p style="white-space:pre-wrap">${esc(w.note)}</p>`:''}<div class="sectionline"><div class="row between"><h3>曾經泡過的茶</h3><button class="primary" onclick="editEntry(null,today(),'','${k}')">＋ 記茶</button></div><p class="small">${es.length} 次 · ${count.length} 種茶名</p>${bars(count)}</div><div class="sectionline"><h3>使用歷程</h3>${es.length?es.map(rowEntry).join(''):'<p class="small">尚無飲茶紀錄。</p>'}</div><div class="modalfoot"><button class="danger" onclick="removeItem('ware','${k}')">刪除</button><button class="primary" onclick="editWare('${k}')">編輯</button></div>`)}
 async function removeItem(kind,k){if(!confirm('確定移除收藏？飲茶日記會保留，但收藏連結將解除。'))return;if(kind==='tea'){let t=db.teas.find(x=>x.id===k);db.entries.forEach(e=>{if(e.teaId===k){for(let p of ['name','type','year','origin'])e[p]=t[p]||e[p];e.teaId=''}});db.teas=db.teas.filter(x=>x.id!==k)}else{let w=db.wares.find(x=>x.id===k);db.entries.forEach(e=>{if((e.wareIds||[]).includes(k)){e.wareIds=e.wareIds.filter(x=>x!==k);e.tags ||= {};if(w.type)e.tags.ware=[...new Set([...(e.tags.ware||[]),w.type])];if(w.type&&!db.tags.ware.includes(w.type))db.tags.ware.push(w.type)}});db.wares=db.wares.filter(x=>x.id!==k)}closeModal();await save();render()}
-function review(){let es=records().filter(e=>e.date.startsWith(reviewPeriod)),ts=db.teas.filter(t=>t.purchase?.startsWith(reviewPeriod)),amount=ts.reduce((s,t)=>s+Number(t.price||0),0),unique=new Set(es.map(e=>e.teaId||name(e)+'|'+year(e))),ar=tally(es.flatMap(e=>[...labels(e,'aroma'),...labels(e,'mouth'),...labels(e,'finish')])),ware=tally(es.flatMap(e=>(e.wareIds||[]).length?e.wareIds.map(k=>db.wares.find(w=>w.id===k)?.name):labels(e,'ware')));return `<div class="pagehead"><div><div class="eyebrow">A little tea, a little memory</div><h2>飲茶回顧</h2></div><button onclick="reviewPeriod=reviewPeriod.length===4?today().slice(0,7):today().slice(0,4);render()">${reviewPeriod.length===4?'月回顧':'年回顧'}</button></div><section class="card"><div class="row between"><button class="ghost" onclick="shiftReview(-1)">‹</button><h3>${esc(reviewPeriod.replace('-',' 年 '))}${reviewPeriod.length===4?' 年':' 月'}</h3><button class="ghost" onclick="shiftReview(1)">›</button></div><div class="stats" style="margin-top:12px"><div class="stat"><span class="small">飲茶天數</span><strong>${new Set(es.map(e=>e.date)).size}</strong></div><div class="stat"><span class="small">飲茶次數</span><strong>${es.length}</strong></div><div class="stat"><span class="small">不同茶品</span><strong>${unique.size}</strong></div></div></section><section class="card"><h3>喝過哪些茶？</h3>${bars(types.map(t=>[t,es.filter(e=>type(e)===t).length]).filter(x=>x[1]))}</section><section class="card"><h3>風味記憶</h3>${bars(ar.slice(0,8))}</section><section class="card"><h3>器物陪伴</h3>${bars(ware.slice(0,8))}</section><section class="card"><h3>茶與生活</h3>${info('最常喝的茶',tally(es.map(name))[0]?.[0]||'尚無資料')}${info('獨飲天次紀錄',String(es.filter(e=>e.company==='獨飲').length))}${info('共飲次數',String(es.filter(e=>e.company==='共飲').length))}${info('購入茶品',ts.length+' 款')}${info('購茶支出','NT$ '+amount.toLocaleString('zh-TW'))}</section>`}function shiftReview(d){if(reviewPeriod.length===4)reviewPeriod=String(Number(reviewPeriod)+d);else{let [y,m]=reviewPeriod.split('-').map(Number),n=new Date(y,m-1+d,1);reviewPeriod=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}render()}
+function review(){let es=records().filter(e=>e.date.startsWith(reviewPeriod)),ts=db.teas.filter(t=>t.purchase?.startsWith(reviewPeriod)),amount=ts.reduce((s,t)=>s+Number(t.price||0),0),unique=new Set(es.map(e=>e.teaId||name(e)+'|'+year(e))),ar=tally(es.flatMap(e=>[...labels(e,'aroma'),...labels(e,'mouth'),...labels(e,'finish')])),ware=tally(es.flatMap(e=>(e.wareIds||[]).length?e.wareIds.map(k=>db.wares.find(w=>w.id===k)?.name):labels(e,'ware')));return `<div class="pagehead"><div><div class="eyebrow">A little tea, a little memory</div><h2>飲茶回顧</h2></div><button onclick="reviewPeriod=reviewPeriod.length===4?today().slice(0,7):today().slice(0,4);render()">${reviewPeriod.length===4?'月回顧':'年回顧'}</button></div><section class="card"><div class="row between"><button class="ghost" onclick="shiftReview(-1)">‹</button><h3>${esc(reviewPeriod.replace('-',' 年 '))}${reviewPeriod.length===4?' 年':' 月'}</h3><button class="ghost" onclick="shiftReview(1)">›</button></div><div class="stats" style="margin-top:12px"><div class="stat"><span class="small">飲茶天數</span><strong>${new Set(es.map(e=>e.date)).size}</strong></div><div class="stat"><span class="small">飲茶次數</span><strong>${es.length}</strong></div><div class="stat"><span class="small">不同茶品</span><strong>${unique.size}</strong></div></div></section><section class="card"><h3>喝過哪些茶？</h3>${bars(types.map(t=>[t,es.filter(e=>type(e)===t).length]).filter(x=>x[1]))}</section><section class="card"><h3>風味記憶</h3>${bars(ar.slice(0,8))}</section><section class="card"><h3>器物陪伴</h3>${bars(ware.slice(0,8))}</section><section class="card"><h3>茶與生活</h3>${info('最常喝的茶',tally(es.map(name))[0]?.[0]||'尚無資料')}${info('獨飲天次紀錄',String(es.filter(e=>e.company==='獨飲').length))}${info('共飲次數',String(es.filter(e=>e.company==='共飲').length))}${info('購入茶品',ts.length+' 款')}${info('購茶支出','NT$ '+amount.toLocaleString('zh-TW'))}</section><button class="primary journal-entry" onclick="journalOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1v15"/></svg>製作${reviewPeriod.length===4?'茶年刊':'茶月刊'} ›</button>`}function shiftReview(d){if(reviewPeriod.length===4)reviewPeriod=String(Number(reviewPeriod)+d);else{let [y,m]=reviewPeriod.split('-').map(Number),n=new Date(y,m-1+d,1);reviewPeriod=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}render()}
 function compareOpen(k='',tid=''){let es=records().filter(e=>!tid||e.teaId===tid);if(es.length<2)return notice('至少需要兩筆飲茶紀錄');let a=es.find(e=>e.id===k)||es[0],b=es.find(e=>e.id!==a.id);let opts=es.map(e=>[e.id,dateLabel(e.date)+' · '+name(e)]);openModal('飲茶比較',`<div class="compare">${sel('a',a.id,opts,null)}${sel('b',b.id,opts,null)}</div><div id="comparebody"></div>`);$('#overlay select[name=a]').onchange=compareUpdate;$('#overlay select[name=b]').onchange=compareUpdate;compareUpdate()}function compareUpdate(){let a=db.entries.find(e=>e.id===$('#overlay select[name=a]').value),b=db.entries.find(e=>e.id===$('#overlay select[name=b]').value);if(!a||!b)return;let r=[['茶名',name(a),name(b)],['日期',a.date,b.date],['喜愛程度',a.rating?'★'.repeat(a.rating):'—',b.rating?'★'.repeat(b.rating):'—'],['開封天數',tea(a)?.open&&daysSince(tea(a).open,a.date)>0?daysSince(tea(a).open,a.date)+' 天':'—',tea(b)?.open&&daysSince(tea(b).open,b.date)>0?daysSince(tea(b).open,b.date)+' 天':'—'],...Object.keys(groups).map(g=>[groups[g],labels(a,g).join('、'),labels(b,g).join('、')]),['個別茶器',allLabels(a).filter(x=>x.g==='item').map(x=>x.t).join('、'),allLabels(b).filter(x=>x.g==='item').map(x=>x.t).join('、')],['飲茶感受',a.note,b.note]];$('#comparebody').innerHTML=`<div class="compare" style="margin-top:12px">${[a,b].map(e=>picture(e.photos?.[0],'cover',type(e)||'茶',typeColor(type(e)))).join('')}</div>${r.map(([n,x,y])=>`<div class="sectionline"><label style="text-align:center">${n}</label><div class="compare"><div style="white-space:pre-wrap">${esc(x||'—')}</div><div style="white-space:pre-wrap">${esc(y||'—')}</div></div></div>`).join('')}`}
 function settings(){openModal('設定與備份',`<div class="notice">目前為本機預覽版。資料及壓縮照片存在此瀏覽器的 IndexedDB，尚未連接雲端或登入。清除網站資料、換裝置或某些預覽工具可能會使資料遺失。</div><div class="row between sectionline"><div><h3>標籤管理</h3><p class="small">新增、改名、合併、隱藏</p></div><button onclick="manageTags()">管理 ›</button></div><div class="sectionline"><h3>完整備份</h3><p class="small">JSON 包含所有日記、照片、藏茶、茶器、自訂標籤及關聯。</p><div class="row" style="margin-top:9px"><button class="primary" onclick="backup()">匯出 JSON</button><button onclick="$('#restorefile').click()">還原備份</button><input id="restorefile" type="file" accept=".json,application/json" class="hidden" onchange="restore(this)"></div></div><div class="sectionline"><h3>CSV 匯出</h3><p class="small">可用 Excel 閱讀文字與表格，照片不包含在 CSV。</p><div class="row" style="margin-top:9px"><button onclick="csv('entries')">日記</button><button onclick="csv('teas')">藏茶</button><button onclick="csv('wares')">茶器</button></div></div><div class="sectionline"><h3>試用資料</h3><p class="small">載入虛構範例，看看日曆和回顧的效果。不會覆蓋既有資料。</p><div class="row" style="margin-top:9px"><button onclick="demo()">加入範例</button><button class="danger" onclick="clearDemo()">移除範例</button></div></div>`)}
 function manageTags(){let g=tagGroup;openModal('標籤管理',`<div class="tags">${Object.keys(groups).map(k=>`<button class="tag ${g===k?'selected':''}" onclick="tagGroup='${k}';manageTags()">${groups[k]}</button>`).join('')}</div><div class="tagadd"><input id="managenew" placeholder="新增標籤"><button onclick="manageAdd()">新增</button></div><div class="sectionline">${[...db.tags[g]].sort((a,b)=>tagCount(g,b)-tagCount(g,a)).map(t=>`<div class="row between" style="margin:8px 0"><div style="flex:1;overflow-wrap:anywhere">${esc(t)} <span class="small">${tagCount(g,t)} 次${(db.hidden[g]||[]).includes(t)?' · 已隱藏':''}</span></div><button data-tag="${esc(t)}" onclick="renameTag(this.dataset.tag)">改名／合併</button><button data-tag="${esc(t)}" onclick="hideTag(this.dataset.tag)">${(db.hidden[g]||[]).includes(t)?'顯示':'隱藏'}</button></div>`).join('')}</div><div class="modalfoot"><button onclick="settings()">返回設定</button></div>`)}function manageAdd(){let t=$('#managenew').value.trim();if(t&&!db.tags[tagGroup].includes(t)){db.tags[tagGroup].push(t);save();manageTags()}}function hideTag(t){let a=db.hidden[tagGroup]||[];db.hidden[tagGroup]=a.includes(t)?a.filter(x=>x!==t):[...a,t];save();manageTags()}function renameTag(t){let n=prompt('輸入新名稱；若名稱已存在，將合併所有紀錄。',t)?.trim(),g=tagGroup;if(!n||n===t)return;if(db.tags[g].includes(n)&&!confirm('確定合併到「'+n+'」？'))return;db.tags[g]=[...new Set(db.tags[g].map(x=>x===t?n:x))];db.hidden[g]=(db.hidden[g]||[]).filter(x=>x!==t);if(g==='ware')db.wares.forEach(w=>{if(w.type===t)w.type=n});db.entries.forEach(e=>{if(e.tags?.[g])e.tags[g]=[...new Set(e.tags[g].map(x=>x===t?n:x))]});searchTags=searchTags.map(x=>x.g===g&&x.t===t?{g,t:n}:x);save();manageTags()}
@@ -54,5 +89,253 @@ function csv(k){let heads=k==='entries'?['日期','茶名','茶類','年份','�
 function demoPic(c,shape=0){let cv=document.createElement('canvas');cv.width=420;cv.height=350;let x=cv.getContext('2d'),g=x.createLinearGradient(0,0,420,350);g.addColorStop(0,'#eee8d8');g.addColorStop(1,'#b9b29a');x.fillStyle=g;x.fillRect(0,0,420,350);x.fillStyle='#8b80694a';x.beginPath();x.ellipse(230,240,120,48,-.15,0,Math.PI*2);x.fill();x.fillStyle=shape?'#987960':'#eae3d3';x.beginPath();x.ellipse(205,178,108,85,0,0,Math.PI*2);x.fill();x.fillStyle='#e7daca';x.beginPath();x.ellipse(205,148,102,61,0,0,Math.PI*2);x.fill();x.fillStyle=c;x.beginPath();x.ellipse(205,148,88,48,0,0,Math.PI*2);x.fill();x.fillStyle='#ffffff28';x.beginPath();x.ellipse(185,133,37,8,-.2,0,Math.PI*2);x.fill();x.font='12px serif';x.fillStyle='#746e5e';x.fillText('TEA & DAYS · SAMPLE',16,330);return cv.toDataURL('image/jpeg',.8)}
 async function demo(){if(db.entries.some(e=>e.demo)||db.teas.some(t=>t.demo)||db.wares.some(w=>w.demo))return notice('已載入範例');let t=id(),w=id(),m=today().slice(0,7),d=n=>m+'-'+String(Math.min(n,Number(today().slice(-2)))).padStart(2,'0');db.teas.push({id:t,demo:true,name:'武夷肉桂（範例）',type:'岩茶',year:'2024',origin:'福建武夷山',variety:'肉桂',maker:'',shop:'範例茶店',purchase:d(1),weight:'50',price:'1200',open:d(2),status:'飲用中',location:'茶櫃',remaining:'',note:'此為虛構試用資料。',photos:[demoPic('#af713c')]});db.wares.push({id:w,demo:true,name:'小栗子（範例）',type:'紫砂壺',maker:'',shop:'',purchase:d(1),price:'',capacity:'120',note:'此為虛構試用資料。',photos:[demoPic('#a06b3b',1)]});for(let [n,nm,ty,ar,mo,fin,note,p,r,src] of [[2,'武夷肉桂（範例）','岩茶',['桂皮','焙火'],['厚重','澀'],['回甘'],'初次開封，焙火香很明顯。','#b8773d',3,'自有藏茶'],[6,'老壽眉（範例）','白茶',['棗香','陳香'],['柔滑'],['持久'],'安靜的午後，甜甜的。','#b98e49',4,'外出飲茶'],[10,'杉林溪四季春（範例）','青茶',['桂花','蘭花'],['清甜'],['生津'],'像春天的花園。','#d7b25e',4,'朋友分享'],[14,'武夷肉桂（範例）','岩茶',['桂皮','熟果','蜂蜜'],['柔滑','醇厚'],['回甘'],'比第一次更柔和。','#a65d27',5,'自有藏茶']])db.entries.push({id:id(),demo:true,date:d(n),name:nm,type:ty,year:ty==='岩茶'?'2024':'',origin:'',teaId:ty==='岩茶'?t:'',source:src,place:'',company:'獨飲',wareIds:ty==='岩茶'?[w]:[],tags:{aroma:ar,mouth:mo,finish:fin,weather:[n===14?'小雨':'晴天'],ware:ty==='岩茶'?['紫砂壺']:['蓋碗']},photos:[demoPic(p)],rating:r,note});selected=d(14);month=m;closeModal();await save();go('calendar');notice('已加入虛構範例')}
 async function clearDemo(){if(!confirm('移除所有範例資料？'))return;let ts=new Set(db.teas.filter(t=>t.demo).map(t=>t.id)),ws=new Set(db.wares.filter(w=>w.demo).map(w=>w.id));db.entries=db.entries.filter(e=>!e.demo);db.entries.forEach(e=>{if(ts.has(e.teaId))e.teaId='';e.wareIds=(e.wareIds||[]).filter(w=>!ws.has(w))});db.teas=db.teas.filter(t=>!t.demo);db.wares=db.wares.filter(w=>!w.demo);await save();render();settings();notice('範例已移除')}
+// Tea & Days · journal edition. Read-only report; edits are session-only.
+let journalState=null;
+const journalNames={cover:'封面',summary:'飲茶時光',taste:'茶類偏好',flavor:'風味記憶',favorite:'五星精選',weather:'天氣與茶',objects:'茶器與共飲',trend:'十二個月',seasons:'四季茶色',calendar:'飲茶年曆',spend:'購茶回顧',gallery:'茶事碎片'};
+const journalPhotoSlots={cover:2,favorite:1,weather:1,gallery:4};
+const jPad=n=>String(n).padStart(2,'0');
+function journalReport(period){
+  const es=records().filter(e=>e.date.startsWith(period)),ts=db.teas.filter(t=>t.purchase?.startsWith(period));
+  const ranked=xs=>tally(xs), tag=g=>ranked(es.flatMap(e=>[...new Set(labels(e,g))]));
+  const photos=[],seen=new Set();
+  for(const e of es)for(const src of (e.photos||[])){if(typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(src)&&!seen.has(src)){seen.add(src);photos.push({src,e})}}
+  const wareFor=e=>[...new Set((e.wareIds||[]).length?e.wareIds.map(k=>db.wares.find(w=>w.id===k)?.name).filter(Boolean):labels(e,'ware'))];
+  const teaTypes=ranked(es.map(e=>type(e)||'未分類'));
+  const weather=tag('weather');
+  return {period,es,ts,photos,days:new Set(es.map(e=>e.date)),unique:new Set(es.map(e=>e.teaId||name(e)+'|'+year(e))).size,
+    teaTypes,flavors:ranked(es.flatMap(e=>[...labels(e,'aroma'),...labels(e,'mouth'),...labels(e,'finish')])),
+    ware:ranked(es.flatMap(wareFor)),weather,people:tag('people'),brewer:tag('brewer'),
+    five:es.filter(e=>Number(e.rating)===5),solo:es.filter(e=>e.company==='獨飲').length,co:es.filter(e=>e.company==='共飲').length,
+    teaNames:ranked(es.map(name)),monthly:Array.from({length:12},(_,i)=>es.filter(e=>Number(e.date.slice(5,7))===i+1).length),
+    seasons:[[3,4,5],[6,7,8],[9,10,11],[12,1,2]].map(ms=>ranked(es.filter(e=>ms.includes(Number(e.date.slice(5,7)))).map(e=>type(e)||'未分類'))),
+    price:ts.reduce((sum,t)=>sum+(Number.isFinite(Number(t.price))?Number(t.price):0),0),
+    demo:es.some(e=>e.demo)||ts.some(t=>t.demo)};
+}
+function journalCards(r){
+  let ks=['cover','summary','taste','flavor','favorite','weather','objects'];
+  if(r.period.length===4)ks.push('trend','seasons','calendar','spend');
+  ks.push('gallery');return ks;
+}
+function journalPeriod(r){return r.period.length===4?r.period+' 年':r.period.slice(0,4)+' 年 '+Number(r.period.slice(5))+' 月'}
+function journalIssue(r){return r.period.length===4?'茶年刊':'茶月刊'}
+function journalDefault(k,r){
+  const yr=r.period.length===4,m=Number(r.period.slice(5)),top=r.teaTypes[0],fl=r.flavors[0];
+  const months=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+  return ({
+    cover:['那日'+journalIssue(r)+'\n'+(yr?r.period+'。':months[m-1]+'月。'),'茶香留在日子裡，\n日子也留下了茶的痕跡。'],
+    summary:['與茶相遇的日子','這段日子，為茶留下了 '+r.days.size+' 天的記憶。'],
+    taste:['喝過哪些茶？',top?'共記錄 '+r.es.length+' 次飲茶，最常出現的茶類是'+top[0]+'。':'尚無飲茶紀錄。'],
+    flavor:['風味記憶',fl?'這段日子，最常記下的風味是「'+fl[0]+'」。':'尚未記錄風味標籤。'],
+    favorite:['值得記住的一杯茶',r.five.length?'從 '+r.five.length+' 則五星飲茶紀錄中選出。':'這段日子尚無五星飲茶紀錄。'],
+    weather:['天氣與茶',r.weather.length?'不同的天色，陪伴著不同的一杯茶。':'尚未記錄天氣標籤。'],
+    objects:['茶器與共飲時光','一把壺，一張茶席，日常裡有茶。'],
+    trend:['十二個月的茶事','依每月飲茶紀錄次數統計。'],
+    seasons:['四季的茶色','按月份分組，比較各季最常記錄的茶類。'],
+    calendar:['一年，有茶的日子','有顏色的日期，都是留下飲茶紀錄的日子。'],
+    spend:['藏茶與購茶','依藏茶庫的購入日期與已填寫金額統計。'],
+    gallery:['茶事碎片','收藏那些喝過茶的日常。']
+  })[k];
+}
+function journalCopy(s,k){const d=journalDefault(k,s.r),e=s.edits[k]||{};return [e.title??d[0],e.caption??d[1]]}
+function journalFavorite(s){return s.r.five.find(e=>e.id===s.favorite)||s.r.five.find(e=>e.photos?.length)||s.r.five[0]}
+function journalDefaultPhotos(s,k){
+  const all=s.r.photos, f=journalFavorite(s);
+  if(k==='favorite')return f?(f.photos||[]).filter(src=>typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(src)).slice(0,1).map(src=>({src,e:f})):[];
+  if(k==='weather'){
+    const top=s.r.weather[0]?.[0];const matching=all.filter(p=>top&&labels(p.e,'weather').includes(top));
+    return matching.slice(0,1);
+  }
+  return all.slice(0,journalPhotoSlots[k]||0);
+}
+function journalPhotos(s,k){
+  const def=journalDefaultPhotos(s,k),override=s.photos[k]||{};
+  return Array.from({length:journalPhotoSlots[k]||0},(_,i)=>Object.hasOwn(override,i)?override[i]:def[i]||null);
+}
+function journalLoadImage(src){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=src})}
+async function journalImages(s,k){
+  if(!s.privacy.photos)return [];
+  return Promise.all(journalPhotos(s,k).map(async p=>p?{...p,img:await journalLoadImage(p.src)}:null));
+}
+const jSerif='"Noto Serif TC","Songti TC","PMingLiU","Noto Serif CJK TC",serif',jSans='"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif',jInk='#343931',jMuted='#6a7066',jRule='#deded6',jGreen='#778c72';
+function journalDraw(target,s,k,imgs=[]){
+  target.width=1080;target.height=1350;const c=target.getContext('2d');if(!c)throw Error('此瀏覽器無法產生圖片');
+  c.setTransform(1.5,0,0,1.5,0,0);c.fillStyle='#fffefa';c.fillRect(0,0,720,900);
+  const L=54,R=666,W=612,r=s.r,[title,caption]=journalCopy(s,k);
+  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+  function line(x1,y1,x2,y2,color=jRule){c.strokeStyle=color;c.lineWidth=1;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+  function txt(v,x,y,size=25,color=jInk,font=jSans,align='left'){c.font=size+'px '+font;c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(String(v??''),x,y)}
+  function wrap(v,x,y,w,size=25,max=3,color=jInk,font=jSerif,align='left',spacing=1.32){
+    c.font=size+'px '+font;let lines=[],cur='';
+    for(const ch of Array.from(String(v??''))){if(ch==='\n'){lines.push(cur);cur='';continue}if(cur&&c.measureText(cur+ch).width>w){lines.push(cur);cur=ch}else cur+=ch}
+    if(cur||!lines.length)lines.push(cur);
+    if(lines.length>max){lines=lines.slice(0,max);let q=lines[max-1];while(q&&c.measureText(q+'…').width>w)q=Array.from(q).slice(0,-1).join('');lines[max-1]=q+'…'}
+    lines.forEach((v,i)=>txt(v,x,y+i*size*spacing,size,color,font,align));return lines.length;
+  }
+  function fit(v,x,y,w,max=42,min=24,color=jInk,font=jSerif,align='left'){let n=max;c.font=n+'px '+font;while(n>min&&c.measureText(String(v)).width>w){n--;c.font=n+'px '+font}return wrap(v,x,y,w,n,2,color,font,align,1.15)}
+  function photo(p,x,y,w,h){if(!p?.img)return false;let im=p.img,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(!iw||!ih)return false;let scale=Math.max(w/iw,h/ih),sw=w/scale,sh=h/scale;c.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h);return true}
+  function actual(){return imgs.filter(p=>p?.img)}
+  function cap(y=775){wrap(caption,L,Math.min(y,780),W,23,2,jMuted,jSerif)}
+  function heading(){wrap(title,L,126,W,41,2,jInk,jSerif, 'left',1.16)}
+  function metric(v,label,x,y){txt(v,x,y,82,jInk,'Georgia','center');txt(label,x,y+37,23,jMuted,jSans,'center')}
+  function rows(arr,x,y,w,limit=6,step=55){arr.slice(0,limit).forEach(([n,v],i)=>{let yy=y+i*step;fit(n,x,yy,w-100,25,19);txt(v+' 次',x+w,yy,22,jMuted,jSans,'right');line(x,yy+20,x+w,yy+20)})}
+  function dateText(e){return e?e.date.replaceAll('-','.'):' '}
+  txt('TEA & DAYS',L,54,17,jMuted,'Georgia');txt(r.period.replace('-',' / '),R,54,17,jMuted,'Georgia','right');
+  if(k!=='cover')heading();
+  switch(k){
+    case 'cover':{
+      wrap(title,L,170,W,57,3,jInk,jSerif,'left',1.18);
+      txt('Tea, in the days.',L,345,28,jMuted,'Georgia');
+      const ps=actual();
+      if(ps.length>=2){photo(ps[0],L,405,302,224);photo(ps[1],L+312,405,300,224)}
+      else if(ps.length===1)photo(ps[0],L,405,W,224);
+      else{line(L,414,R,414);txt(r.es.length,L,541,104,jInk,'Georgia');txt('次飲茶紀錄',L,587,26,jMuted);line(L,629,R,629)}
+      if(ps.length)txt('茶的日常 / '+r.period,R,658,17,jMuted,jSerif,'right');
+      wrap(caption,L,722,W,25,3,jInk,jSerif);break}
+    case 'summary':{
+      txt('TEA MOMENTS',L,227,19,jMuted,'Georgia');txt(r.es.length,L,425,172,jInk,'Georgia');txt('次飲茶紀錄',L,473,29,jMuted);
+      line(L,526,R,526);metric(r.days.size,'飲茶天數',208,625);metric(r.unique,'不同茶品',520,625);
+      if(r.period.length===7){let yr=Number(r.period.slice(0,4)),m=Number(r.period.slice(5)),n=new Date(yr,m,0).getDate(),step=W/n;for(let d=1;d<=n;d++){let x=L+(d-1)*step;rect(x,700,step-3,9,r.days.has(r.period+'-'+jPad(d))?jGreen:'#e7e8e0');if(d===1||d%5===0||d===n)txt(d,x+(step-3)/2,727,14,jMuted,'Georgia','center')}}
+      cap(766);break}
+    case 'taste':{
+      const top=r.teaTypes[0],pct=Math.round((top?.[1]||0)/Math.max(1,r.es.length)*100);
+      txt(pct+'%',L,294,106,jInk,'Georgia');txt(top?top[0]+' · 最常記錄的茶類':'尚無飲茶紀錄',L,337,25,jMuted);
+      const arr=r.teaTypes.slice(0,8);arr.forEach(([n,v],i)=>{let y=385+i*43;fit(n,L,y+19,132,24,17);rect(L+151,y+4,362,11,'#ebebe5');rect(L+151,y+4,362*v/Math.max(1,top?.[1]||0),11,types.includes(n)?typeColor(n):jGreen);txt(v,R,y+19,22,jMuted,jSans,'right')});
+      cap(767);break}
+    case 'flavor':{
+      const top=r.flavors[0];txt('最常記下的風味',L,232,22,jMuted);fit(top?.[0]||'尚無紀錄',L,330,W,86,36);txt(top?top[1]+' 次紀錄':'',L,397,25,jMuted);line(L,433,R,433);
+      rows(r.flavors.slice(1),L,486,W,5,50);cap(769);break}
+    case 'favorite':{
+      const f=journalFavorite(s),p=actual()[0];
+      if(p){photo(p,350,215,316,350);txt(dateText(f),350,591,17,jMuted,'Georgia')}
+      txt(f?'★★★★★':'—',L,253,28,'#a98f58');
+      const maxW=p?270:W;wrap(f?name(f):'尚無五星紀錄',L,315,maxW,p?38:49,p?4:2,jInk,jSerif);
+      if(f){wrap([type(f),year(f)?year(f)+' 年':'',dateText(f)].filter(Boolean).join(' · '),L,p?510:450,maxW,22,3,jMuted,jSans)}
+      if(s.privacy.notes&&f){const note=s.edits.favorite?.note??f.note??'';if(note)wrap('「'+note+'」',L,646,W,25,3,jInk,jSerif);else txt('這筆日記沒有填寫感受。',L,646,22,jMuted)}
+      else if(f){txt(r.five.length+' 則五星飲茶紀錄',L,646,25,jMuted);wrap([...new Set(r.five.map(name))].slice(0,3).join('、'),L,688,W,23,2,jInk,jSerif)}
+      cap(776);break}
+    case 'weather':{
+      const p=actual()[0],top=r.weather[0];if(p)photo(p,L,207,612,225);
+      fit(top?.[0]||'尚無紀錄',L,p?506:300,W,49,24);
+      txt(top?top[1]+' 次紀錄':'',L,p?545:349,23,jMuted);rows(r.weather.slice(1),L,p?600:420,W,p?3:5,50);cap(779);break}
+    case 'objects':{
+      txt('最常使用的茶器',L,225,22,jMuted);fit(r.ware[0]?.[0]||'尚無紀錄',L,302,W,55,30);txt(r.ware[0]?r.ware[0][1]+' 次紀錄':'',L,368,23,jMuted);line(L,402,R,402);
+      metric(r.co,'共飲次數',205,511);metric(r.solo,'獨飲次數',510,511);
+      const unknown=r.es.length-r.co-r.solo;if(unknown)txt('另有 '+unknown+' 次未記錄獨飲／共飲',L,590,20,jMuted);
+      if(s.privacy.names){wrap('共飲者：'+(r.people.slice(0,3).map(a=>a[0]+' '+a[1]+' 次').join('、')||'未記錄'),L,635,W,23,2,jInk,jSerif);wrap('司茶人：'+(r.brewer.slice(0,3).map(a=>a[0]+' '+a[1]+' 次').join('、')||'未記錄'),L,707,W,23,2,jInk,jSerif)}
+      else rows(r.ware.slice(1),L,635,W,2,54);
+      cap(780);break}
+    case 'trend':{
+      const max=Math.max(1,...r.monthly),best=r.monthly.indexOf(Math.max(...r.monthly))+1;
+      txt(r.es.length?best+' 月':'—',L,285,74,jInk,'Georgia');txt('飲茶紀錄最多的月份',L,328,25,jMuted);
+      const base=695;for(let i=0;i<12;i++){const x=L+i*51,h=300*r.monthly[i]/max;rect(x,base-h,35,h,i+1===best&&r.es.length?jGreen:'#cfd8c8');txt(r.monthly[i],x+17.5,base-h-10,19,jMuted,'Georgia','center');txt(i+1,x+17.5,base+31,19,jMuted,'Georgia','center')}
+      line(L,base,R,base);cap(772);break}
+    case 'seasons':{
+      const seasons=['春 / 3–5 月','夏 / 6–8 月','秋 / 9–11 月','冬 / 12、1、2 月'];r.seasons.forEach((a,i)=>{let x=L+(i%2)*322,y=238+Math.floor(i/2)*242;line(x,y,x+290,y);txt(seasons[i],x,y+36,21,jMuted);fit(a[0]?.[0]||'尚無紀錄',x,y+119,288,48,27);txt(a[0]?a[0][1]+' 次紀錄':'',x,y+178,22,jMuted)});cap(776);break}
+    case 'calendar':{
+      let yr=Number(r.period);for(let m=1;m<=12;m++){let x=L+((m-1)%3)*206,y=220+Math.floor((m-1)/3)*145;txt(jPad(m),x,y,23,jInk,'Georgia');let offset=(new Date(yr,m-1,1).getDay()+6)%7,n=new Date(yr,m,0).getDate();for(let d=1;d<=n;d++){let i=offset+d-1;rect(x+i%7*23,y+15+Math.floor(i/7)*16,13,11,r.days.has(r.period+'-'+jPad(m)+'-'+jPad(d))?jGreen:'#e7e8e0')}}
+      wrap(caption,L,812,W,19,1,jMuted,jSerif);break}
+    case 'spend':{
+      txt('新購入的藏茶',L,238,25,jMuted);txt(r.ts.length,L,390,128,jInk,'Georgia');txt('款',L+190,390,31,jMuted);line(L,452,R,452);
+      if(s.privacy.costs){txt('已記錄的購茶支出',L,515,26,jMuted);fit('NT$ '+r.price.toLocaleString('zh-TW'),L,616,W,63,36,jInk,'Georgia');let missing=r.ts.filter(t=>t.price===''||t.price==null).length;if(missing)txt(missing+' 款未填寫金額',L,670,22,jMuted)}
+      else txt('購茶金額未公開',L,580,29,jMuted,jSerif);
+      cap(778);break}
+    case 'gallery':{
+      const ps=actual();if(ps.length===1){photo(ps[0],L,215,W,470)}
+      else if(ps.length===2){photo(ps[0],L,210,360,325);photo(ps[1],L+372,390,240,310)}
+      else if(ps.length>=3){photo(ps[0],L,210,360,310);photo(ps[1],L+372,270,240,250);if(ps.length===3)photo(ps[2],L+103,532,509,205);else{photo(ps[2],L,532,270,205);photo(ps[3],L+282,532,330,205)}}
+      else{line(L,260,R,260);txt(s.privacy.photos?'尚無可用茶事照片':'照片未公開',L,420,35,jMuted,jSerif);line(L,490,R,490)}
+      cap(783);break}
+  }
+  line(L,846,R,846);txt('那日'+journalIssue(r),L,873,17,jMuted,jSerif);
+  txt(jPad(s.cards.indexOf(k)+1)+' / '+jPad(s.cards.length),R,873,17,jMuted,'Georgia','right');
+  if(r.demo)txt('含範例紀錄',360,873,16,jMuted,jSans,'center');
+  return target;
+}
+function journalClose(){
+  const s=journalState;if(!s)return;if(s.busy){notice('圖卡處理中，請稍候');return}
+  journalState=null;$('#overlay').innerHTML='';document.body.style.overflow=s.oldOverflow;
+  const trigger=$('.journal-entry');if(trigger)try{trigger.focus({preventScroll:true})}catch(e){}
+}
+function journalOpen(){
+  if(journalState)return;const r=journalReport(reviewPeriod);if(!r.es.length&&!r.ts.length)return notice('這段期間尚無紀錄，還沒有茶刊可以製作。');
+  const cards=journalCards(r),s={r,cards,index:0,edits:{},photos:{},excluded:new Set(),favorite:'',privacy:{names:false,notes:false,photos:true,costs:false},busy:false,drawToken:0,oldOverflow:document.body.style.overflow};
+  if(!r.five.length)s.excluded.add('favorite');if(!r.photos.length)s.excluded.add('gallery');
+  journalState=s;
+  $('#overlay').innerHTML=`<div class="journalback" onclick="if(event.target===this)journalClose()"><section class="journalpanel" role="dialog" aria-modal="true" aria-label="那日${journalIssue(r)}">
+  <header class="journalheader"><button onclick="journalClose()" aria-label="返回飲茶回顧">‹ 回顧</button><div class="journal-period">${esc(journalPeriod(r))}・${journalIssue(r)}</div><button class="primary" onclick="journalEdit(true)">編輯與分享</button></header>
+  <div class="journalreader"><div class="journalstage"><canvas id="journal-canvas" width="1080" height="1350" aria-label="茶刊圖卡，左右滑動翻頁"></canvas></div>
+  <div class="journalturn"><button id="journal-prev" onclick="journalGo(-1)">‹ 上一頁</button><span id="journal-page" aria-live="polite"></span><button id="journal-next" onclick="journalGo(1)">下一頁 ›</button></div><div class="journalpages" id="journal-pages" aria-label="選擇頁面"></div></div><div id="journal-shade" class="journalshade hidden" onclick="if(event.target===this)journalEdit(false)"><section class="journaledit" role="dialog" aria-label="編輯與分享"><div class="journaledithead"><h3>編輯與分享</h3><button onclick="journalEdit(false)">完成／預覽</button></div><div class="journaleditbody" id="journal-settings"></div></section></div></section></div>`;
+  document.body.style.overflow='hidden';
+  const canvas=$('#journal-canvas');let sx=0,sy=0;
+  canvas.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
+  canvas.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)journalGo(dx<0?1:-1)},{passive:true});
+  journalRefresh();
+}
+function journalCurrent(s=journalState){return s.cards[s.index]}
+async function journalRender(){
+  const s=journalState;if(!s)return;let k=journalCurrent(s),token=++s.drawToken,c=$('#journal-canvas');
+  // Paint real text immediately, then redraw with decoded photographs.
+  try{journalDraw(c,s,k,[]);let imgs=await journalImages(s,k);if(journalState===s&&s.drawToken===token)journalDraw(c,s,k,imgs)}
+  catch(e){if(journalState===s&&s.drawToken===token)notice('茶刊圖片暫時無法繪製，請重新開啟。')}
+}
+function journalRefresh(){
+  const s=journalState;if(!s)return;
+  $('#journal-page').textContent=jPad(s.index+1)+' / '+jPad(s.cards.length)+' · '+journalNames[journalCurrent(s)];
+  $('#journal-prev').disabled=s.index===0;$('#journal-next').disabled=s.index===s.cards.length-1;
+  $('#journal-pages').innerHTML=s.cards.map((k,i)=>`<button class="${i===s.index?'active':''}" onclick="journalJump(${i})">${journalNames[k]}</button>`).join('');
+  const b=$('#journal-pages .active');if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});
+  journalRender();
+}
+function journalJump(i){const s=journalState;if(!s||s.busy||i<0||i>=s.cards.length)return;s.index=i;journalRefresh()}
+function journalGo(n){if(journalState)journalJump(journalState.index+n)}
+function journalEdit(open){let s=journalState;if(!s||s.busy)return;$('#journal-shade').classList.toggle('hidden',!open);if(open)journalSettings()}
+function journalSettings(){
+  const s=journalState,k=journalCurrent(s),r=s.r,[title,caption]=journalCopy(s,k),f=journalFavorite(s);
+  const check=(key,label)=>`<label class="journalcheck"><input type="checkbox" ${s.privacy[key]?'checked':''} onchange="journalPrivacy('${key}',this.checked)">${label}</label>`;
+  const photoFields=journalPhotoSlots[k]? `<div class="sectionline"><h3>本頁照片</h3>${journalPhotos(s,k).map((p,i)=>`<div class="journal-photo-row">${p?`<img src="${esc(p.src)}" alt="選取的照片">`:''}<select aria-label="照片 ${i+1}" onchange="journalPickPhoto(${i},this.value)"><option value="default" ${!Object.hasOwn(s.photos[k]||{},i)?'selected':''}>自動選取</option><option value="none" ${Object.hasOwn(s.photos[k]||{},i)&&!p?'selected':''}>不放照片</option>${p?.uploaded?`<option value="uploaded" selected>手機上傳的照片</option>`:''}${r.photos.map((a,j)=>`<option value="${j}" ${Object.hasOwn(s.photos[k]||{},i)&&p===a?'selected':''}>${esc(a.e.date+' · '+name(a.e)+' · '+(j+1))}</option>`).join('')}</select></div>`).join('')}<label>從手機替換照片（從第一格起）</label><input type="file" accept="image/*" ${journalPhotoSlots[k]>1?'multiple':''} onchange="journalUpload(this)"><p class="small">可更換、移除或從本期茶日記選照片；不會改動原始照片。</p></div>`:'';
+  $('#journal-settings').innerHTML=`<section class="card"><h3>分享前的隱私設定</h3>${check('names','顯示共飲者及司茶人姓名')}${check('notes','顯示飲茶筆記摘錄')}${check('photos','顯示圖卡照片')}${r.period.length===4?check('costs','顯示購茶金額'):''}<p class="small">姓名、筆記與金額預設隱藏；自行輸入的文字、照片中的人臉、姓名或其他私密資訊，請自行確認。</p></section>
+  <section class="card"><div class="row between"><h3>編輯這一頁・${journalNames[k]}</h3><button class="ghost small" onclick="journalResetPage()">還原本頁</button></div>
+  <label>主標題</label><textarea maxlength="36" rows="2" oninput="journalEditText('title',this.value)">${esc(title)}</textarea><label>副標題／文字</label><textarea maxlength="110" oninput="journalEditText('caption',this.value)">${esc(caption)}</textarea>
+  ${k==='favorite'&&r.five.length?`<div class="sectionline"><label>精選五星茶日記</label><select onchange="journalSelectFavorite(this.value)">${r.five.map(e=>`<option value="${esc(e.id)}" ${e.id===f?.id?'selected':''}>${esc(e.date+' · '+name(e))}</option>`).join('')}</select>${s.privacy.notes?`<label>分享用摘錄（不改原日記）</label><textarea maxlength="100" oninput="journalEditText('note',this.value)">${esc(s.edits.favorite?.note??f?.note??'')}</textarea>`:''}</div>`:''}
+  ${photoFields}<label class="journalcheck"><input type="checkbox" ${s.excluded.has(k)?'':'checked'} onchange="journalInclude('${k}',this.checked)">將本頁加入多頁下載</label></section>
+  <section class="card"><h3>輸出圖卡</h3><p class="small">每頁 1080 × 1350 PNG（4:5），可分張發到 Threads。修改僅保留到關閉茶刊為止。</p><details><summary>選擇下載頁面</summary>${s.cards.map((p,i)=>`<label class="journalcheck"><input type="checkbox" data-journal-page="${p}" ${s.excluded.has(p)?'':'checked'} onchange="journalInclude('${p}',this.checked)">${jPad(i+1)}　${journalNames[p]}</label>`).join('')}<div class="row"><button onclick="journalAll(true)">全選</button><button onclick="journalAll(false)">全不選</button></div></details>
+  <div class="journal-downloads"><button id="journal-save-one" onclick="journalExport(false)">下載本頁 PNG</button><button class="primary" id="journal-save-all" onclick="journalExport(true)"></button></div><p id="journal-status" class="journalstatus small" role="status"></p></section>`;
+  journalUpdateDownloads();
+}
+function journalPrivacy(key,on){if(!journalState||journalState.busy)return;journalState.privacy[key]=on;journalRender();journalSettings()}
+function journalEditText(key,v){let s=journalState;if(!s||s.busy)return;let k=journalCurrent(s);(s.edits[k]??={})[key]=v;journalRender()}
+function journalSelectFavorite(v){let s=journalState;if(!s||s.busy)return;s.favorite=v;delete s.photos.favorite;if(s.edits.favorite)delete s.edits.favorite.note;journalRender();journalSettings()}
+function journalPickPhoto(i,v){let s=journalState;if(!s||s.busy||v==='uploaded')return;let k=journalCurrent(s),p=s.photos[k]??={};if(v==='default')delete p[i];else if(v==='none')p[i]=null;else p[i]=s.r.photos[Number(v)]||null;journalRender();journalSettings()}
+function journalResetPage(){let s=journalState;if(!s||s.busy)return;let k=journalCurrent(s);delete s.photos[k];delete s.edits[k];if(k==='favorite')s.favorite='';journalRender();journalSettings()}
+function journalInclude(k,on){let s=journalState;if(!s||s.busy)return;on?s.excluded.delete(k):s.excluded.add(k);journalSettings();const d=$('#journal-settings details');if(d)d.open=true}
+function journalAll(on){let s=journalState;if(!s||s.busy)return;s.excluded=new Set(on?[]:s.cards);journalSettings();$('#journal-settings details').open=true}
+function journalUpdateDownloads(){let s=journalState;if(!s)return;let n=s.cards.filter(k=>!s.excluded.has(k)).length,a=$('#journal-save-all'),b=$('#journal-save-one');if(a){a.textContent='下載 '+n+' 頁 ZIP';a.disabled=s.busy||!n}if(b)b.disabled=s.busy}
+function journalBusy(on,msg=''){let s=journalState;if(!s)return;s.busy=on;let panel=$('#journal-settings');if(panel){panel.querySelectorAll('button,input,select,textarea').forEach(e=>e.disabled=on);if(!on)journalUpdateDownloads()}let status=$('#journal-status');if(status)status.textContent=msg}
+async function journalUpload(input){const s=journalState;if(!s||s.busy)return;let k=journalCurrent(s),fs=Array.from(input.files).slice(0,journalPhotoSlots[k]);if(!fs.length)return;journalBusy(true,'正在處理照片…');let count=0;
+  try{for(let i=0;i<fs.length;i++){try{let src=await compress(fs[i]);(s.photos[k]??={})[i]={src,uploaded:true};count++}catch(e){}}journalRender()}
+  finally{journalBusy(false);journalSettings();$('#journal-status').textContent=count===fs.length?'照片已替換。':count+' 張照片已替換，其餘無法讀取。'}
+}
+const jCRC=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+function journalCRC(a){let c=0xffffffff;for(let v of a)c=jCRC[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function journalZip(files){const parts=[],central=[];let off=0,cl=0;for(const f of files){
+  let n=new TextEncoder().encode(f.name),a=f.data,crc=journalCRC(a),h=new Uint8Array(30+n.length),v=new DataView(h.buffer);
+  v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,crc,true);v.setUint32(18,a.length,true);v.setUint32(22,a.length,true);v.setUint16(26,n.length,true);h.set(n,30);parts.push(h,a);
+  let ch=new Uint8Array(46+n.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint32(16,crc,true);cv.setUint32(20,a.length,true);cv.setUint32(24,a.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,off,true);ch.set(n,46);central.push(ch);cl+=ch.length;off+=h.length+a.length;
+  }let end=new Uint8Array(22),ev=new DataView(end.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,cl,true);ev.setUint32(16,off,true);return new Blob([...parts,...central,end],{type:'application/zip'})
+}
+function journalBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('無法輸出圖片')),'image/png'))}
+function journalSaveBlob(blob,filename){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+async function journalExport(all){const s=journalState;if(!s||s.busy)return;const targets=all?s.cards.filter(k=>!s.excluded.has(k)):[journalCurrent(s)];if(!targets.length)return;
+  journalBusy(true,'正在製作高清圖卡…');try{
+    const scratch=document.createElement('canvas'),files=[];
+    for(let i=0;i<targets.length;i++){let k=targets[i];$('#journal-status').textContent='正在製作 '+(i+1)+' / '+targets.length+' 頁…';let imgs=await journalImages(s,k);journalDraw(scratch,s,k,imgs);let b=await journalBlob(scratch),filename='TeaAndDays-'+s.r.period+'-'+jPad(s.cards.indexOf(k)+1)+'-'+k+'.png';
+      if(!all){journalSaveBlob(b,filename)}else files.push({name:filename,data:new Uint8Array(await b.arrayBuffer())});
+    }
+    if(all)journalSaveBlob(journalZip(files),'TeaAndDays-'+s.r.period+'.zip');
+    journalBusy(false,'已準備下載，請查看手機下載資料夾。');
+  }catch(e){journalBusy(false,'無法輸出圖卡，請試著逐頁下載。')}
+}
+document.addEventListener('keydown',e=>{if(!journalState||journalState.busy||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;if(!$('#journal-shade').classList.contains('hidden'))return;if(e.key==='ArrowLeft'){e.preventDefault();journalGo(-1)}if(e.key==='ArrowRight'){e.preventDefault();journalGo(1)}});
+
 init().catch(e=>{document.querySelector('#main').innerHTML='<div style="padding:24px 0"><h2>無法開啟日曆</h2><p>請改用支援 JavaScript 的瀏覽器或預覽工具。</p></div>';console.error(e)});
 </script></body></html>
