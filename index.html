@@ -91,6 +91,34 @@
 .compare-history-box p{margin-top:4px}
 @media(max-width:540px){.compare-pick{min-height:98px;padding:9px}.compare-modes{gap:5px}.compare-calendar{padding:8px}.compare-calendar .cal{gap:4px}.compare-monthbar{gap:5px;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 32px}.compare-choice .thumb{width:54px;height:54px}.compare-choice .stars{font-size:11px;letter-spacing:1px}.compare-calendar .celltea{font-size:9px}.compare-calendar .day .count{right:2px;bottom:2px;font-size:9px;padding:1px 4px}}
 
+/* Journal photo browser – restricted to the selected issue. */
+.journal-photo-row .journal-photo-thumb{width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover;border:1px solid var(--line)}
+.journal-photo-thumb.placeholder{font-size:10px;color:var(--muted)}
+.journal-photo-change{display:flex;align-items:center;justify-content:space-between;text-align:left;flex:1;min-width:0;gap:8px;padding:10px 12px}
+.journal-photo-change span:first-child{min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+.journal-photo-change span:last-child{color:var(--green);flex:none}
+.journal-photo-shade{position:absolute;inset:0;z-index:4;background:#32382e66;display:flex;align-items:flex-end;justify-content:center}
+.journal-photo-picker{width:min(670px,100%);max-height:96%;display:flex;flex-direction:column;background:var(--paper);border-radius:17px 17px 0 0;box-shadow:0 -8px 30px #0003;overflow:hidden}
+.journal-photo-picker-head{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;gap:12px;flex:none;border-bottom:1px solid var(--line)}
+.journal-photo-picker-head h3{font-size:17px}
+.journal-photo-picker-body{padding:14px 16px 22px;overflow:auto;overscroll-behavior:contain;min-height:0}
+.journal-photo-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 14px}
+.journal-photo-modes .selected{color:var(--green);background:var(--soft);border-color:var(--green)}
+.journal-photo-calendar{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:10px}
+.journal-photo-month{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:6px;margin:1px 0 8px;text-align:center}
+.journal-photo-month select{padding:7px 8px;text-align:center}
+.journal-photo-month button{font-size:19px;padding:4px 0}
+.journal-photo-calendar .day:disabled{opacity:.48;pointer-events:none}
+.journal-photo-calendar .day:not(:disabled):hover{border-color:var(--green)}
+.journal-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.journal-photo-tile{display:flex;flex-direction:column;min-width:0;text-align:left;overflow:hidden;padding:0;border-radius:9px;background:var(--card)}
+.journal-photo-tile.selected{border:2px solid var(--green)}
+.journal-photo-tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.journal-photo-tile .journal-photo-caption{display:block;padding:8px;overflow-wrap:anywhere;font-size:13px;line-height:1.4}
+.journal-photo-tile .journal-photo-caption .small{display:block;margin-top:3px}
+.journal-photo-result-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 9px}
+@media(max-width:540px){.journal-photo-picker-body{padding:12px 11px 20px}.journal-photo-calendar{padding:8px}.journal-photo-calendar .cal{gap:4px}.journal-photo-calendar .day .count{font-size:9px;right:2px;bottom:2px;padding:1px 4px}.journal-photo-picker{max-height:97%}.journal-photo-picker-head{padding:10px 12px}.journal-photo-month{grid-template-columns:32px minmax(0,1fr) 32px}}
+
 </style></head><body><div class="shell"><header class="header"><div class="brand"><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="54" cy="17" r="10" fill="#e1d4b4"/><path d="M9 34Q11 59 35 59Q59 59 61 34" fill="#dce1d1" stroke="#65765c" stroke-width="1.4"/><ellipse cx="35" cy="34" rx="26" ry="6" fill="#c9af7b" stroke="#65765c" stroke-width="1.4"/><path d="M28 24C17 15 36 12 26 3M40 24C30 15 47 12 39 4M20 64H50" fill="none" stroke="#849278" stroke-linecap="round" stroke-width="1.5"/></svg><div><h1>那日飲茶</h1><div class="en">Tea &amp; Days</div></div></div><div class="actions"><button onclick="settings()" aria-label="設定與備份">設定</button><button class="primary" onclick="editEntry(null,today())">＋ 記茶</button></div></header><main id="main" aria-live="polite"><div style="padding:28px 0"><h2>飲茶日曆</h2><p style="margin-top:12px">正在開啟那日飲茶……</p><p class="small" style="margin-top:12px">如果畫面停在這裡，可能是目前的檔案預覽器不執行 JavaScript。請使用支援 JavaScript 的 HTML 預覽工具或瀏覽器開啟。</p></div></main></div><nav class="nav" id="nav"></nav><div id="overlay"></div><div id="toast" class="toast hidden" role="status"></div>
 <script>
 'use strict';
@@ -420,7 +448,7 @@ function journalDraw(target,s,k,imgs=[]){
 }
 function journalCloseRaw(){
   const s=journalState;if(!s)return;if(s.busy){notice('圖卡處理中，請稍候');return}
-  journalState=null;$('#overlay').innerHTML='';document.body.style.overflow=s.oldOverflow;
+  journalState=null;journalPhotoPicker=null;$('#overlay').innerHTML='';document.body.style.overflow=s.oldOverflow;
   const trigger=$('.journal-entry');if(trigger)try{trigger.focus({preventScroll:true})}catch(e){}
 }
 function journalClose(){navBack()}
@@ -458,10 +486,105 @@ function journalRefresh(){
 function journalJump(i){const s=journalState;if(!s||s.busy||i<0||i>=s.cards.length)return;s.index=i;journalRefresh()}
 function journalGo(n){if(journalState)journalJump(journalState.index+n)}
 function journalEdit(open){let s=journalState;if(!s||s.busy)return;if(!open){if(navCurrent()?.kind==='journal-edit')navBack();return}if(navCurrent()?.kind==='journal-edit')return;if(!navPush('journal-edit','journal-edit'))return;$('#journal-shade').classList.remove('hidden');journalSettings()}
+// A photo picker inside the journal, preserving the editor and browser Back stack.
+let journalPhotoPicker=null;
+function journalPhotoRows(s,k){
+  return journalPhotos(s,k).map((p,i)=>{
+    const override=Object.hasOwn(s.photos[k]||{},i),
+      detail=!override?'自動選取':!p?'不放照片':p.uploaded?'手機上傳的照片':p.e?dateLabel(p.e.date)+' · '+name(p.e):'已選取照片';
+    return `<div class="journal-photo-row">${p?`<img class="journal-photo-thumb" src="${esc(p.src)}" alt="照片 ${i+1} 預覽">`:'<div class="journal-photo-thumb placeholder">無照片</div>'}<button type="button" class="journal-photo-change" id="journal-photo-slot-${i}" aria-label="選擇照片 ${i+1}：${esc(detail)}" onclick="journalPhotoOpen(${i})"><span><b>照片 ${i+1}</b><br>${esc(detail)}</span><span>選擇 ›</span></button></div>`;
+  }).join('');
+}
+function journalPhotoItems(s){
+  const items=[];
+  // Keep each date/tea association, even when two entries use the same photo.
+  for(const e of s.r.es){
+    if(!e.date?.startsWith(s.r.period))continue;
+    (e.photos||[]).forEach((src,index)=>{
+      if(typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(src))items.push({src,e,index});
+    });
+  }
+  return items;
+}
+function journalPhotoOpen(i){
+  const s=journalState;if(!s||s.busy||teaNavPending||navCurrent()?.kind!=='journal-edit'||journalPhotoPicker)return;
+  const k=journalCurrent(s);if(!Number.isInteger(i)||i<0||i>=(journalPhotoSlots[k]||0))return;
+  const panel=$('#overlay .journalpanel'),editor=$('#overlay .journaledit');if(!panel||!editor)return;
+  const items=journalPhotoItems(s),dates=new Map();
+  items.forEach((p,j)=>{if(!dates.has(p.e.date))dates.set(p.e.date,[]);dates.get(p.e.date).push(j)});
+  const current=journalPhotos(s,k)[i];
+  const year=s.r.period.slice(0,4),annual=s.r.period.length===4;
+  const start=current?.e?.date&&dates.has(current.e.date)?current.e.date:[...dates.keys()].sort().at(-1)||'';
+  const month=annual?(start?start.slice(0,7):year+'-01'):s.r.period;
+  const el=document.createElement('div');el.className='journal-photo-shade';
+  el.innerHTML=`<section class="journal-photo-picker" role="dialog" aria-modal="true" aria-label="選擇照片 ${i+1}"><header class="journal-photo-picker-head"><div><h3>選擇照片 ${i+1}</h3><p class="small">${esc(journalPeriod(s.r))}・${journalIssue(s.r)}</p></div><button type="button" onclick="journalPhotoClose()" aria-label="關閉選照片">✕</button></header><div class="journal-photo-picker-body" id="journal-photo-picker-body"></div></section>`;
+  const frame=navPush('journal-photo','journal-photo:'+i,null,el);if(!frame)return;
+  const p={s,k,i,items,dates,annual,year,month,date:start?.startsWith(month)?start:'',limit:24,element:el,editor,editorScroll:editor.scrollTop||0,trigger:$('#journal-photo-slot-'+i),inerted:[]};
+  journalPhotoPicker=p;frame.picker=p;
+  for(const child of [editor,$('#overlay .journalheader'),$('#overlay .journalreader')])if(child){p.inerted.push([child,!!child.inert]);child.inert=true}
+  panel.append(el);el.onclick=e=>{if(e.target===el)journalPhotoClose()};
+  journalPhotoRender(p);
+  try{el.querySelector('.journal-photo-picker-head button')?.focus({preventScroll:true})}catch(e){}
+}
+function journalPhotoClose(){if(journalPhotoPicker&&navCurrent()?.kind==='journal-photo')navBack({force:true})}
+function journalPhotoCleanup(f){
+  const p=f.picker;f.element?.remove();if(!p)return;
+  if(journalPhotoPicker===p)journalPhotoPicker=null;
+  for(const [node,was] of p.inerted)node.inert=was;
+  if(p.editor?.isConnected){p.editor.scrollTop=p.editorScroll;try{p.trigger?.focus({preventScroll:true})}catch(e){}}
+}
+function journalPhotoRender(p=journalPhotoPicker){
+  const el=p?.element?.querySelector('#journal-photo-picker-body');if(!p||!el)return;
+  const s=p.s,[y,m]=p.month.split('-').map(Number),override=s.photos[p.k]||{},auto=!Object.hasOwn(override,p.i),none=Object.hasOwn(override,p.i)&&!override[p.i];
+  const offset=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate(),cells=Array(offset).fill('<div class="day blank"></div>');
+  for(let d=1;d<=n;d++){
+    const date=p.month+'-'+jPad(d),indices=p.dates.get(date)||[],pics=indices.slice(0,4).map(j=>p.items[j]);
+    const mosaic=pics.length?`<div class="mosaic ${pics.length>1?'multi':''}">${pics.map(a=>`<img loading="lazy" src="${esc(a.src)}" alt="">`).join('')}</div>`:'';
+    cells.push(`<button type="button" class="day ${date===p.date?'chosen':''} ${date===today()?'today':''}" ${indices.length?'':'disabled'} aria-label="${date} ${indices.length} 張照片" aria-pressed="${date===p.date}" onclick="journalPhotoDay('${date}')"><span class="num">${d}</span>${mosaic}${indices.length>1?`<span class="count">${indices.length} 張</span>`:''}</button>`);
+  }
+  const header=p.annual?`<div class="journal-photo-month"><button class="ghost" aria-label="上一個月" onclick="journalPhotoShift(-1)" ${m===1?'disabled':''}>‹</button><select aria-label="選擇月份" onchange="journalPhotoMonth(Number(this.value))">${Array.from({length:12},(_,j)=>`<option value="${j+1}" ${j+1===m?'selected':''}>${p.year} 年 ${j+1} 月</option>`).join('')}</select><button class="ghost" aria-label="下一個月" onclick="journalPhotoShift(1)" ${m===12?'disabled':''}>›</button></div>`:`<h3 style="text-align:center;margin:5px 0 10px">${y} 年 ${m} 月</h3>`;
+  const monthCount=[...p.dates].reduce((sum,[date,indices])=>sum+(date.startsWith(p.month)?indices.length:0),0);
+  el.innerHTML=`<div class="journal-photo-modes"><button class="${auto?'selected':''}" aria-pressed="${auto}" onclick="journalPhotoChoose('default')">自動選取</button><button class="${none?'selected':''}" aria-pressed="${none}" onclick="journalPhotoChoose('none')">不放照片</button></div><section class="journal-photo-calendar">${header}<div class="cal">${['一','二','三','四','五','六','日'].map(v=>`<div class="weekday">${v}</div>`).join('')}${cells.join('')}</div><div class="small" style="margin-top:9px">${monthCount} 張照片 · 點有照片的日期</div></section><div id="journal-photo-results"></div>`;
+  journalPhotoResults(p);
+}
+function journalPhotoMonth(m){
+  const p=journalPhotoPicker;if(!p||!p.annual||!Number.isInteger(m)||m<1||m>12||teaNavPending)return;
+  p.month=p.year+'-'+jPad(m);p.date='';p.limit=24;journalPhotoRender(p);
+}
+function journalPhotoShift(delta){const p=journalPhotoPicker;if(p)journalPhotoMonth(Number(p.month.slice(5))+delta)}
+function journalPhotoDay(date){
+  const p=journalPhotoPicker;if(!p||teaNavPending||!date.startsWith(p.month+'-')||!p.dates.has(date))return;
+  p.date=date;p.limit=24;journalPhotoRender(p);
+  p.element.querySelector('#journal-photo-results')?.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+function journalPhotoResults(p=journalPhotoPicker){
+  const el=p?.element?.querySelector('#journal-photo-results');if(!p||!el)return;
+  const indices=p.dates.get(p.date)||[],current=journalPhotos(p.s,p.k)[p.i],override=Object.hasOwn(p.s.photos[p.k]||{},p.i);
+  const tile=j=>{
+    const a=p.items[j],selected=!!(override&&current&&current.src===a.src&&current.e?.id===a.e.id&&(current.index===undefined||current.index===a.index));
+    return `<button type="button" class="journal-photo-tile ${selected?'selected':''}" aria-label="${esc(dateLabel(a.e.date)+' · '+name(a.e)+' · 第 '+(a.index+1)+' 張照片')}" aria-pressed="${selected}" onclick="journalPhotoChoose(${j})"><img loading="lazy" src="${esc(a.src)}" alt=""><span class="journal-photo-caption">${esc(name(a.e))}<span class="small">${selected?'已選 · ':''}第 ${a.index+1} 張照片</span></span></button>`;
+  };
+  el.innerHTML=`<div class="journal-photo-result-heading"><h3>${p.date?esc(dateLabel(p.date)):'請選擇日期'}</h3><span class="small">${indices.length} 張照片</span></div>${indices.length?`<div class="journal-photo-grid">${indices.slice(0,p.limit).map(tile).join('')}</div>${indices.length>p.limit?`<button class="compare-more" onclick="journalPhotoMore()">顯示更多（剩餘 ${indices.length-p.limit} 張）</button>`:''}`:'<div class="empty">點選日曆上有照片的日期，即可查看當天照片。</div>'}`;
+}
+function journalPhotoMore(){const p=journalPhotoPicker;if(p){p.limit+=24;journalPhotoResults(p)}}
+function journalPhotoChoose(v){
+  const p=journalPhotoPicker;if(!p||teaNavPending||navCurrent()?.kind!=='journal-photo'||p.s.busy)return;
+  const item=Number.isInteger(v)?p.items[v]:null;
+  if(v!=='default'&&v!=='none'&&(!item||item.e.date!==p.date))return;
+  navBack({force:true,after:()=>{
+    const s=journalState;if(s!==p.s||journalCurrent(s)!==p.k||navCurrent()?.kind!=='journal-edit')return;
+    const photos=s.photos[p.k]??={};
+    if(v==='default')delete photos[p.i];else if(v==='none')photos[p.i]=null;else photos[p.i]=item;
+    journalRender();journalSettings();
+    const editor=$('#overlay .journaledit');if(editor)editor.scrollTop=p.editorScroll;
+    try{$('#journal-photo-slot-'+p.i)?.focus({preventScroll:true})}catch(e){}
+  }});
+}
+
 function journalSettings(){
   const s=journalState,k=journalCurrent(s),r=s.r,[title,caption]=journalCopy(s,k),f=journalFavorite(s);
   const check=(key,label)=>`<label class="journalcheck"><input type="checkbox" ${s.privacy[key]?'checked':''} onchange="journalPrivacy('${key}',this.checked)">${label}</label>`;
-  const photoFields=journalPhotoSlots[k]? `<div class="sectionline"><h3>本頁照片</h3>${journalPhotos(s,k).map((p,i)=>`<div class="journal-photo-row">${p?`<img src="${esc(p.src)}" alt="選取的照片">`:''}<select aria-label="照片 ${i+1}" onchange="journalPickPhoto(${i},this.value)"><option value="default" ${!Object.hasOwn(s.photos[k]||{},i)?'selected':''}>自動選取</option><option value="none" ${Object.hasOwn(s.photos[k]||{},i)&&!p?'selected':''}>不放照片</option>${p?.uploaded?`<option value="uploaded" selected>手機上傳的照片</option>`:''}${r.photos.map((a,j)=>`<option value="${j}" ${Object.hasOwn(s.photos[k]||{},i)&&p===a?'selected':''}>${esc(a.e.date+' · '+name(a.e)+' · '+(j+1))}</option>`).join('')}</select></div>`).join('')}<label>從手機替換照片（從第一格起）</label><input type="file" accept="image/*" ${journalPhotoSlots[k]>1?'multiple':''} onchange="journalUpload(this)"><p class="small">可更換、移除或從本期茶日記選照片；不會改動原始照片。</p></div>`:'';
+  const photoFields=journalPhotoSlots[k]? `<div class="sectionline"><h3>本頁照片</h3>${journalPhotoRows(s,k)}<label>從手機替換照片（從第一格起）</label><input type="file" accept="image/*" ${journalPhotoSlots[k]>1?'multiple':''} onchange="journalUpload(this)"><p class="small">可更換、移除或從本期茶日記選照片；不會改動原始照片。</p></div>`:'';
   $('#journal-settings').innerHTML=`<section class="card"><h3>分享前的隱私設定</h3>${check('names','顯示共飲者及司茶人姓名')}${check('notes','顯示飲茶筆記摘錄')}${check('photos','顯示圖卡照片')}${r.period.length===4?check('costs','顯示購茶金額'):''}<p class="small">姓名、筆記與金額預設隱藏；自行輸入的文字、照片中的人臉、姓名或其他私密資訊，請自行確認。</p></section>
   <section class="card"><div class="row between"><h3>編輯這一頁・${journalNames[k]}</h3><button class="ghost small" onclick="journalResetPage()">還原本頁</button></div>
   <label>主標題</label><textarea maxlength="36" rows="2" oninput="journalEditText('title',this.value)">${esc(title)}</textarea><label>副標題／文字</label><textarea maxlength="110" oninput="journalEditText('caption',this.value)">${esc(caption)}</textarea>
@@ -600,6 +723,7 @@ function navApply(depth){
   for(let i=popped.length-1;i>=0;i--){
     const f=popped[i];
     if(f.kind==='confirm'||f.kind==='photo')f.element?.remove();
+    if(f.kind==='journal-photo')journalPhotoCleanup(f);
     if(f.kind==='journal-edit')$('#journal-shade')?.classList.add('hidden');
     if(f.kind==='journal')journalCloseRaw();
   }
