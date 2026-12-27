@@ -154,7 +154,23 @@ function warePage(){let ws=db.wares.filter(w=>!wareFilter||w.type===wareFilter);
 function editWare(k=null){let w=db.wares.find(x=>x.id===k)||{id:id(),name:'',type:'',maker:'',shop:'',purchase:'',price:'',capacity:'',note:'',photos:[]};draft=structuredClone(w);draft.kind='ware';openModal('edit-ware:'+String(k||'new'),()=>editWare(k),k?'編輯茶器':'新增茶器',`<form onsubmit="submitItem(event,'ware')"><div class="fields">${field('茶器名稱 *',inp('name',w.name,'給它取個名字','text','required'),true)}${field('材質／類型',`<input name="type" list="waretypes" value="${esc(w.type)}" placeholder="可自行輸入"><datalist id="waretypes">${db.tags.ware.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`)}${field('容量（ml）',inp('capacity',w.capacity,'選填','number','min="0" step="any"'))}${field('作者／品牌',inp('maker',w.maker))}${field('購入來源',inp('shop',w.shop))}${field('購入日期',inp('purchase',w.purchase,'','date'))}${field('價格（NT$）',inp('price',w.price,'','number','min="0" step="any"'))}${photoField()}${field('器物筆記',texta('note',w.note,'它的來歷、喜歡它的原因…'),true)}</div><div class="modalfoot"><button type="button" onclick="closeModal()">取消</button><button class="primary">儲存茶器</button></div></form>`);showPhotos();navCaptureDraft()}
 function tally(arr){let m=new Map;for(let v of arr)if(v)m.set(v,(m.get(v)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}function bars(items,c='#879879'){let max=Math.max(1,...items.map(x=>x[1]));return items.map(([n,v])=>`<div class="barrow"><span class="small" style="overflow-wrap:anywhere">${esc(n)}</span><div class="bar"><span style="width:${v/max*100}%;background:${types.includes(n)?typeColor(n):c}"></span></div><span class="small" style="text-align:right">${v}</span></div>`).join('')||'<p class="small">尚無資料</p>'}function wareDetail(k){let w=db.wares.find(x=>x.id===k);if(!w)return;let es=byWare(k),count=tally(es.map(name));openModal('ware:'+k,()=>wareDetail(k),w.name,`<div class="small">${esc(w.type||'茶器')}</div>${pics(w.photos)}${info('作者／品牌',w.maker)}${info('容量',w.capacity?w.capacity+' ml':'')}${info('購入來源',w.shop)}${info('購入日期',w.purchase)}${info('價格',w.price!==''?'NT$ '+w.price:'')}${w.note?`<p style="white-space:pre-wrap">${esc(w.note)}</p>`:''}<div class="sectionline"><div class="row between"><h3>曾經泡過的茶</h3><button class="primary" onclick="editEntry(null,today(),'','${k}')">＋ 記茶</button></div><p class="small">${es.length} 次 · ${count.length} 種茶名</p>${bars(count)}</div><div class="sectionline"><h3>使用歷程</h3>${es.length?es.map(rowEntry).join(''):'<p class="small">尚無飲茶紀錄。</p>'}</div><div class="modalfoot"><button class="danger" onclick="removeItem('ware','${k}')">刪除</button><button class="primary" onclick="editWare('${k}')">編輯</button></div>`)}
 async function removeItem(kind,k){if(!confirm('確定移除收藏？飲茶日記會保留，但收藏連結將解除。'))return;if(kind==='tea'){let t=db.teas.find(x=>x.id===k);db.entries.forEach(e=>{if(e.teaId===k){for(let p of ['name','type','year','origin'])e[p]=t[p]||e[p];e.teaId=''}});db.teas=db.teas.filter(x=>x.id!==k)}else{let w=db.wares.find(x=>x.id===k);db.entries.forEach(e=>{if((e.wareIds||[]).includes(k)){e.wareIds=e.wareIds.filter(x=>x!==k);e.tags ||= {};if(w.type)e.tags.ware=[...new Set([...(e.tags.ware||[]),w.type])];if(w.type&&!db.tags.ware.includes(w.type))db.tags.ware.push(w.type)}});db.wares=db.wares.filter(x=>x.id!==k)}navBack({force:true});await save();render()}
-function review(){let es=records().filter(e=>e.date.startsWith(reviewPeriod)),ts=db.teas.filter(t=>t.purchase?.startsWith(reviewPeriod)),amount=ts.reduce((s,t)=>s+Number(t.price||0),0),unique=new Set(es.map(e=>e.teaId||name(e)+'|'+year(e))),ar=tally(es.flatMap(e=>[...labels(e,'aroma'),...labels(e,'mouth'),...labels(e,'finish')])),ware=tally(es.flatMap(e=>(e.wareIds||[]).length?e.wareIds.map(k=>db.wares.find(w=>w.id===k)?.name):labels(e,'ware')));return `<div class="pagehead"><div><div class="eyebrow">A little tea, a little memory</div><h2>飲茶回顧</h2></div><button onclick="reviewPeriod=reviewPeriod.length===4?today().slice(0,7):today().slice(0,4);render()">${reviewPeriod.length===4?'月回顧':'年回顧'}</button></div><section class="card"><div class="row between"><button class="ghost" onclick="shiftReview(-1)">‹</button><h3>${esc(reviewPeriod.replace('-',' 年 '))}${reviewPeriod.length===4?' 年':' 月'}</h3><button class="ghost" onclick="shiftReview(1)">›</button></div><div class="stats" style="margin-top:12px"><div class="stat"><span class="small">飲茶天數</span><strong>${new Set(es.map(e=>e.date)).size}</strong></div><div class="stat"><span class="small">飲茶次數</span><strong>${es.length}</strong></div><div class="stat"><span class="small">不同茶品</span><strong>${unique.size}</strong></div></div></section><section class="card"><h3>喝過哪些茶？</h3>${bars(types.map(t=>[t,es.filter(e=>type(e)===t).length]).filter(x=>x[1]))}</section><section class="card"><h3>風味記憶</h3>${bars(ar.slice(0,8))}</section><section class="card"><h3>器物陪伴</h3>${bars(ware.slice(0,8))}</section><section class="card"><h3>茶與生活</h3>${info('最常喝的茶',tally(es.map(name))[0]?.[0]||'尚無資料')}${info('獨飲天次紀錄',String(es.filter(e=>e.company==='獨飲').length))}${info('共飲次數',String(es.filter(e=>e.company==='共飲').length))}${info('購入茶品',ts.length+' 款')}${info('購茶支出','NT$ '+amount.toLocaleString('zh-TW'))}</section><button class="primary journal-entry" onclick="journalOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1v15"/></svg>製作${reviewPeriod.length===4?'茶年刊':'茶月刊'} ›</button>`}function shiftReview(d){if(reviewPeriod.length===4)reviewPeriod=String(Number(reviewPeriod)+d);else{let [y,m]=reviewPeriod.split('-').map(Number),n=new Date(y,m-1+d,1);reviewPeriod=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}render()}
+// Two independent rankings, one count per type or individual item in each diary.
+function wareUseStats(es){
+  const byId=new Map(db.wares.map(w=>[w.id,w])),typeNames=[],ids=[];
+  for(const e of es){
+    const linked=[...new Set(e.wareIds||[])].map(k=>byId.get(k)).filter(Boolean);
+    typeNames.push(...new Set([...(e.tags?.ware||[]),...linked.map(w=>w.type)].filter(Boolean)));
+    ids.push(...linked.map(w=>w.id));
+  }
+  const counts=new Map(),seen=new Map(),displayNames=new Map();
+  for(const w of db.wares)counts.set(w.name,(counts.get(w.name)||0)+1);
+  for(const w of db.wares){
+    const n=(seen.get(w.name)||0)+1;seen.set(w.name,n);
+    displayNames.set(w.id,counts.get(w.name)>1?w.name+'（'+n+'）':w.name);
+  }
+  return {types:tally(typeNames),items:tally(ids).map(([k,v])=>[displayNames.get(k),v]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
+}
+function review(){let es=records().filter(e=>e.date.startsWith(reviewPeriod)),ts=db.teas.filter(t=>t.purchase?.startsWith(reviewPeriod)),amount=ts.reduce((s,t)=>s+Number(t.price||0),0),unique=new Set(es.map(e=>e.teaId||name(e)+'|'+year(e))),ar=tally(es.flatMap(e=>[...labels(e,'aroma'),...labels(e,'mouth'),...labels(e,'finish')])),ware=wareUseStats(es);return `<div class="pagehead"><div><div class="eyebrow">A little tea, a little memory</div><h2>飲茶回顧</h2></div><button onclick="reviewPeriod=reviewPeriod.length===4?today().slice(0,7):today().slice(0,4);render()">${reviewPeriod.length===4?'月回顧':'年回顧'}</button></div><section class="card"><div class="row between"><button class="ghost" onclick="shiftReview(-1)">‹</button><h3>${esc(reviewPeriod.replace('-',' 年 '))}${reviewPeriod.length===4?' 年':' 月'}</h3><button class="ghost" onclick="shiftReview(1)">›</button></div><div class="stats" style="margin-top:12px"><div class="stat"><span class="small">飲茶天數</span><strong>${new Set(es.map(e=>e.date)).size}</strong></div><div class="stat"><span class="small">飲茶次數</span><strong>${es.length}</strong></div><div class="stat"><span class="small">不同茶品</span><strong>${unique.size}</strong></div></div></section><section class="card"><h3>喝過哪些茶？</h3>${bars(types.map(t=>[t,es.filter(e=>type(e)===t).length]).filter(x=>x[1]))}</section><section class="card"><h3>風味記憶</h3>${bars(ar.slice(0,8))}</section><section class="card"><h3>器型偏好</h3><p class="small">同一筆日記的相同器型只算一次。</p>${bars(ware.types.slice(0,8))}</section><section class="card"><h3>器物陪伴</h3><p class="small">依日記連結的個別茶器統計。</p>${bars(ware.items.slice(0,8))}</section><section class="card"><h3>茶與生活</h3>${info('最常喝的茶',tally(es.map(name))[0]?.[0]||'尚無資料')}${info('獨飲天次紀錄',String(es.filter(e=>e.company==='獨飲').length))}${info('共飲次數',String(es.filter(e=>e.company==='共飲').length))}${info('購入茶品',ts.length+' 款')}${info('購茶支出','NT$ '+amount.toLocaleString('zh-TW'))}</section><button class="primary journal-entry" onclick="journalOpen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1v15"/></svg>製作${reviewPeriod.length===4?'茶年刊':'茶月刊'} ›</button>`}function shiftReview(d){if(reviewPeriod.length===4)reviewPeriod=String(Number(reviewPeriod)+d);else{let [y,m]=reviewPeriod.split('-').map(Number),n=new Date(y,m-1+d,1);reviewPeriod=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}render()}
 // Read-only comparison and same-name history; no storage or schema changes.
 const sameNameKey=s=>String(s??'').replace(/\s+/gu,'');
 function sameTeaRecords(e){const k=sameNameKey(name(e));return k?records().filter(x=>sameNameKey(name(x))===k):[]}
@@ -294,12 +310,12 @@ function journalReport(period){
   const ranked=xs=>tally(xs), tag=g=>ranked(es.flatMap(e=>[...new Set(labels(e,g))]));
   const photos=[],seen=new Set();
   for(const e of es)for(const src of (e.photos||[])){if(typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(src)&&!seen.has(src)){seen.add(src);photos.push({src,e})}}
-  const wareFor=e=>[...new Set((e.wareIds||[]).length?e.wareIds.map(k=>db.wares.find(w=>w.id===k)?.name).filter(Boolean):labels(e,'ware'))];
+  const ware=wareUseStats(es);
   const teaTypes=ranked(es.map(e=>type(e)||'未分類'));
   const weather=tag('weather');
   return {period,es,ts,photos,days:new Set(es.map(e=>e.date)),unique:new Set(es.map(e=>e.teaId||name(e)+'|'+year(e))).size,
     teaTypes,flavors:ranked(es.flatMap(e=>[...labels(e,'aroma'),...labels(e,'mouth'),...labels(e,'finish')])),
-    ware:ranked(es.flatMap(wareFor)),weather,people:tag('people'),brewer:tag('brewer'),
+    wareTypes:ware.types,wareItems:ware.items,weather,people:tag('people'),brewer:tag('brewer'),
     five:es.filter(e=>Number(e.rating)===5),solo:es.filter(e=>e.company==='獨飲').length,co:es.filter(e=>e.company==='共飲').length,
     teaNames:ranked(es.map(name)),monthly:Array.from({length:12},(_,i)=>es.filter(e=>Number(e.date.slice(5,7))===i+1).length),
     seasons:[[3,4,5],[6,7,8],[9,10,11],[12,1,2]].map(ms=>ranked(es.filter(e=>ms.includes(Number(e.date.slice(5,7)))).map(e=>type(e)||'未分類'))),
@@ -413,11 +429,28 @@ function journalDraw(target,s,k,imgs=[]){
       fit(top?.[0]||'尚無紀錄',L,p?506:300,W,49,24);
       txt(top?top[1]+' 次紀錄':'',L,p?545:349,23,jMuted);rows(r.weather.slice(1),L,p?600:420,W,p?3:5,50);cap(779);break}
     case 'objects':{
-      txt('最常使用的茶器',L,225,22,jMuted);fit(r.ware[0]?.[0]||'尚無紀錄',L,302,W,55,30);txt(r.ware[0]?r.ware[0][1]+' 次紀錄':'',L,368,23,jMuted);line(L,402,R,402);
-      metric(r.co,'共飲次數',205,511);metric(r.solo,'獨飲次數',510,511);
-      const unknown=r.es.length-r.co-r.solo;if(unknown)txt('另有 '+unknown+' 次未記錄獨飲／共飲',L,590,20,jMuted);
-      if(s.privacy.names){wrap('共飲者：'+(r.people.slice(0,3).map(a=>a[0]+' '+a[1]+' 次').join('、')||'未記錄'),L,635,W,23,2,jInk,jSerif);wrap('司茶人：'+(r.brewer.slice(0,3).map(a=>a[0]+' '+a[1]+' 次').join('、')||'未記錄'),L,707,W,23,2,jInk,jSerif)}
-      else rows(r.ware.slice(1),L,635,W,2,54);
+      // Side-by-side top three: they measure different things and never mix.
+      const colW=290,x2=L+322;
+      function rankColumn(label,items,x){
+        txt(label,x,235,23,jMuted);
+        line(x,253,x+colW,253);
+        if(!items.length){txt('尚無紀錄',x,300,23,jMuted);return}
+        items.slice(0,3).forEach(([n,v],i)=>{
+          const yy=294+i*61;
+          fit(n,x,yy,colW-80,26,19,jInk,jSerif);
+          fit(v+' 次',x+colW,yy,76,21,14,jMuted,jSans,'right');
+          line(x,yy+30,x+colW,yy+30);
+        });
+      }
+      rankColumn('器型偏好',r.wareTypes,L);
+      rankColumn('器物陪伴',r.wareItems,x2);
+      line(L,459,R,459);
+      metric(r.co,'共飲次數',205,545);metric(r.solo,'獨飲次數',510,545);
+      const unknown=r.es.length-r.co-r.solo;if(unknown)txt('另有 '+unknown+' 次未記錄獨飲／共飲',L,610,20,jMuted);
+      if(s.privacy.names){
+        wrap('共飲者：'+(r.people.slice(0,3).map(a=>a[0]+' '+a[1]+' 次').join('、')||'未記錄'),L,651,W,23,2,jInk,jSerif);
+        wrap('司茶人：'+(r.brewer.slice(0,3).map(a=>a[0]+' '+a[1]+' 次').join('、')||'未記錄'),L,715,W,23,2,jInk,jSerif);
+      }
       cap(780);break}
     case 'trend':{
       const max=Math.max(1,...r.monthly),best=r.monthly.indexOf(Math.max(...r.monthly))+1;
