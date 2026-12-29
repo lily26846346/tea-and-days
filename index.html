@@ -165,6 +165,7 @@
 .journal-draft-actions button{padding:9px 5px}
 @media(max-width:540px){.tea-card-choice .cover{height:112px}.month-grid,.year-grid{gap:6px}.month-grid button,.year-grid button{padding:12px 3px}.review-stat-bar{grid-template-columns:minmax(52px,74px) minmax(0,1fr) 27px 12px;gap:6px}}
  .tea-taxonomy{gap:7px;align-items:center}.tea-family{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;max-width:100%}.tea-taxonomy .tag{font-size:13px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;padding:8px 12px}.tea-taxonomy .tag.child{border:1px solid #cfd5c8}.tea-taxonomy .tag.parent-related{background:#dfe6d9;color:#4f634c;border-color:#b8c7b2}.tea-taxonomy .tag.selected{background:var(--green);color:white;border-color:var(--green)}.tea-taxonomy .tag:disabled{opacity:.65;cursor:default}.tea-type-add{margin-top:9px}.tea-type-add-panel{margin:10px 0;padding:12px;background:var(--soft);border-radius:10px}.tea-type-add-panel[hidden]{display:none}.tea-type-add-panel input,.tea-type-add-panel select{margin:4px 0 10px}.tea-type-mode{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tea-type-mode button{font-size:12px;padding:7px 12px}.tea-type-mode button.selected{background:var(--green);color:white;border-color:var(--green)}.tea-type-help{margin:5px 0 9px}
+.exit-backup-option{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:12px;background:var(--soft);border-radius:10px;cursor:pointer}.exit-backup-option input{flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:var(--green)}.exit-backup-option strong{display:block;font-size:14px}.exit-backup-option .small{display:block;line-height:1.5;margin-top:4px}.exit-backup-dialog .exit-backup-actions{display:grid;gap:8px}.exit-backup-dialog .exit-backup-actions .row{grid-template-columns:1fr 1fr;gap:8px}.exit-backup-dialog .exit-backup-actions .row>button:only-child{grid-column:1/-1}.exit-backup-dialog p{margin-bottom:12px}.exit-backup-dialog button{min-height:42px}
 </style></head><body><div class="shell"><header class="header"><div class="brand"><svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="54" cy="17" r="10" fill="#e1d4b4"/><path d="M9 34Q11 59 35 59Q59 59 61 34" fill="#dce1d1" stroke="#65765c" stroke-width="1.4"/><ellipse cx="35" cy="34" rx="26" ry="6" fill="#c9af7b" stroke="#65765c" stroke-width="1.4"/><path d="M28 24C17 15 36 12 26 3M40 24C30 15 47 12 39 4M20 64H50" fill="none" stroke="#849278" stroke-linecap="round" stroke-width="1.5"/></svg><div><h1>那日飲茶</h1><div class="en">Tea &amp; Days</div></div></div><div class="actions"><button onclick="settings()" aria-label="設定與備份">設定</button><button class="primary" onclick="editEntry(null,today())">＋ 記茶</button></div></header><main id="main" aria-live="polite"><div style="padding:28px 0"><h2>飲茶日曆</h2><p style="margin-top:12px">正在開啟那日飲茶……</p><p class="small" style="margin-top:12px">如果畫面停在這裡，可能是目前的檔案預覽器不執行 JavaScript。請使用支援 JavaScript 的 HTML 預覽工具或瀏覽器開啟。</p></div></main></div><nav class="nav" id="nav"></nav><div id="overlay"></div><div id="toast" class="toast hidden" role="status"></div>
 <script>
 'use strict';
@@ -500,17 +501,17 @@ function backupSummary(data=db){
  return `<div class="backup-grid">${stat('飲茶紀錄',b.entries+' 筆')}${stat('照片',b.photos+' 張')}${stat('藏茶',b.teas+' 款')}${stat('茶器',b.wares+' 件')}</div>${info('茶刊草稿',b.drafts+' 份')}${info('預估資料大小',sizeLabel(b.bytes))}${info('上次發起匯出',valid?last.toLocaleDateString('zh-TW'):'尚未記錄')}${age===null||age>=7?`<div class="backup-reminder">${age===null?'尚無匯出紀錄，建議先做完整備份。':'距離上次發起匯出已過 '+age+' 天。'} 請確認下載的檔案妥善保存。</div>`:''}`;
 }
 function settings(){
- openModal('settings',()=>settings(),'設定與備份',`<div class="notice">資料及壓縮照片存在此瀏覽器的 IndexedDB，尚未連接雲端或登入。清除網站資料、換裝置或某些預覽工具可能會使資料遺失。</div><div class="row between sectionline"><div><h3>標籤管理</h3><p class="small">新增、改名、合併、隱藏</p></div><button onclick="manageTags()">管理 ›</button></div><div class="sectionline"><h3>完整備份</h3><p class="small">JSON 包含所有日記、照片、藏茶、茶器、自訂標籤、關聯及茶刊草稿。</p>${backupSummary()}<div class="row" style="margin-top:9px"><button class="primary" onclick="backup()">匯出 JSON</button><button onclick="$('#restorefile').click()">還原備份</button><input id="restorefile" type="file" accept=".json,application/json" class="hidden" onchange="restore(this)"></div></div><div class="sectionline"><h3>CSV 匯出</h3><p class="small">可用 Excel 閱讀文字與表格，照片不包含在 CSV。</p><div class="row" style="margin-top:9px"><button onclick="csv('entries')">日記</button><button onclick="csv('teas')">藏茶</button><button onclick="csv('wares')">茶器</button></div></div><div class="sectionline"><h3>試用資料</h3><p class="small">載入虛構範例，看看日曆和回顧的效果。不會覆蓋既有資料。</p><div class="row" style="margin-top:9px"><button onclick="demo()">加入範例</button><button class="danger" onclick="clearDemo()">移除範例</button></div></div>`);
+ openModal('settings',()=>settings(),'設定與備份',`<div class="notice">資料及壓縮照片存在此瀏覽器的 IndexedDB，尚未連接雲端或登入。清除網站資料、換裝置或某些預覽工具可能會使資料遺失。</div><div class="row between sectionline"><div><h3>標籤管理</h3><p class="small">新增、改名、合併、隱藏</p></div><button onclick="manageTags()">管理 ›</button></div><div class="sectionline"><h3>完整備份</h3><p class="small">JSON 包含所有日記、照片、藏茶、茶器、自訂標籤、關聯及茶刊草稿。</p>${backupSummary()}<div class="row" style="margin-top:9px"><button class="primary" onclick="backup()">匯出 JSON</button><button onclick="$('#restorefile').click()">還原備份</button><input id="restorefile" type="file" accept=".json,application/json" class="hidden" onchange="restore(this)"></div><label class="exit-backup-option"><input id="exit-backup-setting" type="checkbox" ${exitBackupEnabled?'checked':''} onchange="setExitBackupReminder(this.checked)"><span><strong>離開前提醒備份</strong><span class="small">開啟後，離開日誌時提醒匯出 JSON。若手機未能顯示離開提醒，將於下次開啟時提醒。</span></span></label></div><div class="sectionline"><h3>CSV 匯出</h3><p class="small">可用 Excel 閱讀文字與表格，照片不包含在 CSV。</p><div class="row" style="margin-top:9px"><button onclick="csv('entries')">日記</button><button onclick="csv('teas')">藏茶</button><button onclick="csv('wares')">茶器</button></div></div><div class="sectionline"><h3>試用資料</h3><p class="small">載入虛構範例，看看日曆和回顧的效果。不會覆蓋既有資料。</p><div class="row" style="margin-top:9px"><button onclick="demo()">加入範例</button><button class="danger" onclick="clearDemo()">移除範例</button></div></div>`);
 }
 
 function manageTags(){let g=tagGroup;openModal('manage-tags',()=>manageTags(),'標籤管理',`<div class="tags">${Object.keys(groups).map(k=>`<button class="tag ${g===k?'selected':''}" onclick="tagGroup='${k}';manageTags()">${groups[k]}</button>`).join('')}</div><div class="tagadd"><input id="managenew" placeholder="新增標籤"><button onclick="manageAdd()">新增</button></div><div class="sectionline">${[...db.tags[g]].sort((a,b)=>tagCount(g,b)-tagCount(g,a)).map(t=>`<div class="row between" style="margin:8px 0"><div style="flex:1;overflow-wrap:anywhere">${esc(t)} <span class="small">${tagCount(g,t)} 次${(db.hidden[g]||[]).includes(t)?' · 已隱藏':''}</span></div><button data-tag="${esc(t)}" onclick="renameTag(this.dataset.tag)">改名／合併</button><button data-tag="${esc(t)}" onclick="hideTag(this.dataset.tag)">${(db.hidden[g]||[]).includes(t)?'顯示':'隱藏'}</button></div>`).join('')}</div><div class="modalfoot"><button onclick="closeModal()">返回設定</button></div>`)}function manageAdd(){let t=$('#managenew').value.trim();if(t&&!db.tags[tagGroup].includes(t)){db.tags[tagGroup].push(t);save();manageTags()}}function hideTag(t){let a=db.hidden[tagGroup]||[];db.hidden[tagGroup]=a.includes(t)?a.filter(x=>x!==t):[...a,t];save();manageTags()}function renameTag(t){let n=prompt('輸入新名稱；若名稱已存在，將合併所有紀錄。',t)?.trim(),g=tagGroup;if(!n||n===t)return;if(db.tags[g].includes(n)&&!confirm('確定合併到「'+n+'」？'))return;db.tags[g]=[...new Set(db.tags[g].map(x=>x===t?n:x))];db.hidden[g]=(db.hidden[g]||[]).filter(x=>x!==t);if(g==='ware')db.wares.forEach(w=>{if(w.type===t)w.type=n});db.entries.forEach(e=>{if(e.tags?.[g])e.tags[g]=[...new Set(e.tags[g].map(x=>x===t?n:x))]});searchTags=searchTags.map(x=>x.g===g&&x.t===t?{g,t:n}:x);save();manageTags()}
 function download(name,content,mime){let u=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function backup(){
  if(dataBusy)return;const at=new Date().toISOString();
- const snapshot={...db,lastBackupExport:at};try{download('Tea-and-Days-'+today()+'.json',JSON.stringify(snapshot),'application/json')}catch(e){notice('無法發起備份下載');return}
+ const snapshot={...db,lastBackupExport:at};try{download('Tea-and-Days-'+today()+'.json',JSON.stringify(snapshot),'application/json')}catch(e){notice('無法發起備份下載');return false}
  db.lastBackupExport=at;dataBusy=true;let ok=false;try{ok=await save()}finally{dataBusy=false}
  if(navCurrent()?.key==='settings')settings();
- notice(ok?'已發起備份匯出，請確認檔案下載成功。':'已發起匯出，但匯出日期未能儲存。請確認下載檔案。');
+ notice(ok?'已發起備份匯出，請確認檔案下載成功。':'已發起匯出，但匯出日期未能儲存。請確認下載檔案。');return true;
 }
 const plainObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const validId=x=>typeof x==='string'&&/^[a-zA-Z0-9-]+$/.test(x);
@@ -999,7 +1000,7 @@ document.addEventListener('keydown',e=>{if(!journalState||journalState.busy||/IN
 const teaNavSession='td-nav-'+id(),teaNavRoot=teaNavSession+'-root';
 let teaNavFrames=[],teaNavPending=null,teaNavHistory=false,teaNavRestore=false,teaNavRendered=false,teaNavRootView=null,teaNavBaseline=null;
 function navMarker(depth=teaNavFrames.length){return {session:teaNavSession,depth,token:depth?teaNavFrames[depth-1].token:teaNavRoot}}
-function navWrite(depth,push=false){if(!teaNavHistory)return false;try{const value={...(history.state&&typeof history.state==='object'?history.state:{}),teaDaysNav:navMarker(depth)};history[push?'pushState':'replaceState'](value,'');return true}catch(e){teaNavHistory=false;return false}}
+function navWrite(depth,push=false){if(!teaNavHistory)return false;try{const value={...(history.state&&typeof history.state==='object'?history.state:{}),teaDaysNav:navMarker(depth)};if(depth>0){delete value.teaDaysExitRoot;delete value.teaDaysExitBase}history[push?'pushState':'replaceState'](value,'');return true}catch(e){teaNavHistory=false;return false}}
 function navInit(){try{teaNavHistory=!!(window.history&&typeof history.pushState==='function');navWrite(0);window.addEventListener('popstate',navOnPop)}catch(e){teaNavHistory=false}}
 function navCurrent(){return teaNavFrames[teaNavFrames.length-1]}
 function navRemember(){let top=navCurrent();if(top?.kind==='modal'){top.scroll=$('#overlay .modal')?.scrollTop||0;top.focus=document.activeElement?.getAttribute?.('aria-label')||''}}
@@ -1067,6 +1068,8 @@ function navBack(opts={}){
 }
 function navOnPop(ev){
   const marker=ev.state?.teaDaysNav,len=teaNavFrames.length;
+  if(!len&&!teaNavPending&&ev.state?.teaDaysExitBase===true){exitBackupOnBase();return}
+  if(!len&&exitBackupPrompt?.reason==='back'&&ev.state?.teaDaysExitRoot===true){exitBackupDismiss();return}
   let depth=0;
   if(marker?.session===teaNavSession&&Number.isInteger(marker.depth)&&marker.depth>=0&&marker.depth<=len&&marker.token===navMarker(marker.depth).token){depth=marker.depth}
   else if(marker?.session===teaNavSession&&marker.depth>len){navWrite(len);return}
@@ -1112,13 +1115,95 @@ function navApply(depth){
     // Tag selection returns to the updated results; preserve page position.
     if(popped.some(f=>f.key==='search-tags'))render();
     if(root){window.scrollTo({top:root.scroll,behavior:'instant'});if(root.focus?.isConnected)try{root.focus.focus({preventScroll:true})}catch(e){}}
+    armExitBackupGuard();
   }else if(parent.kind==='modal'||parent.kind==='journal'||parent.kind==='journal-edit'){document.body.style.overflow='hidden'}
 }
 function closeModal(){navBack()}
+// A manual per-browser preference. Native close prompts cannot contain custom buttons.
+const exitBackupKeys={enabled:'tea-and-days:exit-backup-enabled',pending:'tea-and-days:exit-backup-pending'};
+function exitBackupRead(key){try{return localStorage.getItem(key)==='1'}catch(e){return false}}
+function exitBackupWrite(key,on){try{if(on)localStorage.setItem(key,'1');else localStorage.removeItem(key);return true}catch(e){return false}}
+let exitBackupEnabled=exitBackupRead(exitBackupKeys.enabled),exitBackupPrompt=null,exitBackupBypass=false,exitBackupReady=false,exitBackupCloseTimer=0;
+function setExitBackupReminder(on){
+ exitBackupEnabled=on===true;
+ const persisted=exitBackupWrite(exitBackupKeys.enabled,exitBackupEnabled);
+ if(!exitBackupEnabled){exitBackupWrite(exitBackupKeys.pending,false);window.removeEventListener('beforeunload',exitBackupBeforeUnload);clearTimeout(exitBackupCloseTimer)}
+ else {window.addEventListener('beforeunload',exitBackupBeforeUnload);armExitBackupGuard()}
+ if(!persisted)notice('目前瀏覽器無法記住備份提醒設定，僅此頁有效。');
+ else notice(exitBackupEnabled?'已開啟離開前備份提醒。':'已關閉離開前備份提醒。');
+}
+function armExitBackupGuard(){
+ if(!exitBackupReady||!exitBackupEnabled||exitBackupBypass||exitBackupPrompt||!teaNavHistory||teaNavFrames.length||teaNavPending)return;
+ if(typeof navigator!=='undefined'&&navigator.userActivation?.hasBeenActive===false)return;
+ try{
+  const state=history.state||{};if(state.teaDaysExitRoot===true)return;
+  const base={...state,teaDaysNav:navMarker(0),teaDaysExitBase:true};delete base.teaDaysExitRoot;
+  history.replaceState(base,'');
+  const root={...base,teaDaysExitRoot:true};delete root.teaDaysExitBase;
+  history.pushState(root,'');
+ }catch(e){/* Browser may not allow extra history entries; use native/reopen reminder. */}
+}
+function exitBackupMarkPending(){if(exitBackupEnabled&&!exitBackupBypass)exitBackupWrite(exitBackupKeys.pending,true)}
+function exitBackupBeforeUnload(e){
+ if(!exitBackupEnabled||exitBackupBypass)return;
+ exitBackupMarkPending();e.preventDefault();e.returnValue='';
+ clearTimeout(exitBackupCloseTimer);
+ // If the user cancels the browser's generic leave dialog, offer a real export button.
+ exitBackupCloseTimer=setTimeout(()=>{if(document.visibilityState!=='hidden'&&exitBackupReady&&exitBackupEnabled&&!teaNavFrames.length&&!navBusy())exitBackupShow('unload')},400);
+}
+function exitBackupOnBase(){
+ if(!exitBackupEnabled||exitBackupBypass){exitBackupDismiss();try{history.back()}catch(e){}return}
+ if(navBusy()){navBusyNotice();armExitBackupGuard();return}
+ exitBackupShow('back');
+}
+function exitBackupShow(reason){
+ if(!exitBackupEnabled||exitBackupBypass||!exitBackupReady||teaNavFrames.length||navBusy())return;
+ if(exitBackupPrompt){if(reason!=='back'||exitBackupPrompt.busy)return;exitBackupDismiss(false)}
+ const el=document.createElement('div');el.className='tea-discard-back exit-backup-dialog';el.setAttribute('role','alertdialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','備份提醒');
+ const leave=reason==='back';
+ el.innerHTML=`<section class="tea-discard"><h3>${reason==='reopen'?'上次離開時的備份提醒':'離開前，要備份嗎？'}</h3><p>將飲茶日記、照片、藏茶及茶器等完整資料匯出成 JSON，妥善保存備份。</p><p id="exit-backup-status" class="small" role="status"></p><div class="exit-backup-actions"><button type="button" class="primary exit-backup-export">匯出 JSON 備份</button><div class="row"><button type="button" class="exit-backup-stay">${leave?'留在日誌':'稍後再說'}</button>${leave?'<button type="button" class="exit-backup-leave">不備份，離開</button>':''}</div></div></section>`;
+ const oldFocus=document.activeElement,oldOverflow=document.body.style.overflow,under=[document.querySelector('.shell'),document.querySelector('#nav')].filter(Boolean).map(x=>[x,x.inert]);
+ exitBackupPrompt={el,reason,oldFocus,oldOverflow,under,busy:false};
+ document.body.append(el);under.forEach(([x])=>x.inert=true);document.body.style.overflow='hidden';
+ el.querySelector('.exit-backup-export').onclick=exitBackupExport;
+ el.querySelector('.exit-backup-stay').onclick=()=>exitBackupDismiss();
+ if(leave)el.querySelector('.exit-backup-leave').onclick=exitBackupLeave;
+ el.querySelector('.exit-backup-export').focus({preventScroll:true});
+}
+function exitBackupDismiss(rearm=true){
+ const p=exitBackupPrompt;if(!p||p.busy)return;
+ exitBackupPrompt=null;p.el.remove();p.under.forEach(([el,was])=>el.inert=was);document.body.style.overflow=p.oldOverflow;
+ if(p.oldFocus?.isConnected)try{p.oldFocus.focus({preventScroll:true})}catch(e){}
+ exitBackupWrite(exitBackupKeys.pending,false);if(rearm)armExitBackupGuard();
+}
+async function exitBackupExport(){
+ const p=exitBackupPrompt;if(!p||p.busy||dataBusy)return;p.busy=true;
+ p.el.querySelectorAll('button').forEach(b=>b.disabled=true);
+ const status=p.el.querySelector('#exit-backup-status');status.textContent='準備匯出中…';
+ try{const initiated=await backup();if(initiated){exitBackupWrite(exitBackupKeys.pending,false);status.textContent='已發起下載，請確認備份檔保存成功。';const leave=p.el.querySelector('.exit-backup-leave');if(leave)leave.textContent='離開日誌'}else status.textContent='未能匯出，請再試一次。'}
+ catch(e){status.textContent='未能匯出，請再試一次。'}
+ finally{p.busy=false;p.el.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+function exitBackupLeave(){
+ if(!exitBackupPrompt||exitBackupPrompt.busy)return;
+ exitBackupBypass=true;exitBackupDismiss(false);
+ // Already on the synthetic base entry; a single back goes to the real previous page.
+ try{history.back()}catch(e){}
+ setTimeout(()=>{exitBackupBypass=false;if(document.visibilityState!=='hidden')armExitBackupGuard()},1200);
+}
+function exitBackupStart(){
+ exitBackupReady=true;
+ if(exitBackupEnabled){window.addEventListener('beforeunload',exitBackupBeforeUnload);if(exitBackupRead(exitBackupKeys.pending))exitBackupShow('reopen');else armExitBackupGuard()}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')exitBackupMarkPending()});
+ window.addEventListener('pagehide',exitBackupMarkPending);
+ document.addEventListener('click',armExitBackupGuard,true);
+ document.addEventListener('pointerup',armExitBackupGuard,true);
+ document.addEventListener('keydown',armExitBackupGuard,true);
+}
 // A reload or explicit tab close may also trigger the browser's unsaved-form warning.
 window.addEventListener('beforeunload',e=>{if(navDirty()||journalDirty()||navBusy()){e.preventDefault();e.returnValue=''}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&teaNavFrames.length){e.preventDefault();navBack()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&exitBackupPrompt){e.preventDefault();exitBackupDismiss();return}if(e.key==='Escape'&&teaNavFrames.length){e.preventDefault();navBack()}});
 navInit();
 
-init().catch(e=>{document.querySelector('#main').innerHTML='<div style="padding:24px 0"><h2>無法開啟日曆</h2><p>請改用支援 JavaScript 的瀏覽器或預覽工具。</p></div>';console.error(e)});
+init().then(exitBackupStart).catch(e=>{document.querySelector('#main').innerHTML='<div style="padding:24px 0"><h2>無法開啟日曆</h2><p>請改用支援 JavaScript 的瀏覽器或預覽工具。</p></div>';console.error(e)});
 </script></body></html>
